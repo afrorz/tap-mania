@@ -1435,34 +1435,40 @@ def feature_item(i: int, it: dict) -> str:
 
 
 def feature_thumb(it: dict) -> str:
-    return (f'<th><a class="fthumb" href="#{it["p"]["id"]}">'
-            f'{(chr(60) + "img src=" + chr(34) + e(it["p"]["image"]) + chr(34) + " alt=" + chr(34) + chr(34) + " loading=lazy referrerpolicy=no-referrer>") if it["p"].get("image") else "<i></i>"}'
-            f'<span>{e(it["p"]["maker"])} {e(it["p"]["model"])}</span></a></th>')
+    p = it["p"]
+    pic = (f'<img src="{e(p["image"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+           if p.get("image") else "<i></i>")
+    return f'<th><a class="fthumb" href="#{p["id"]}">{pic}<span>{e(p["maker"])} {e(p["model"])}</span></a></th>'
+
+
+# 特集の比べ表の列。items のどのキーを使うか → (見出し, そのキーの中の項目, 数字の列か)。
+# 新しい特集で比べる項目を足すときは、ここに1行足す(2026-11-29 レビューで分岐の複製をやめた)
+FEATURE_COLS = {
+    "cable": [("ケーブルの形", "kind", False), ("長さ", "length", False), ("ケーブルの最大", "max_w", True)],
+    "screen": [("画面の場所", "where", False), ("画面に出るもの", "shows", False)],
+}
 
 
 def feature_table(f: dict) -> str:
-    """特集ごとの比べる項目。ケーブル(items の cable: {kind, length, max_w})か、
-    画面(screen: {where, shows}。2026-11-27 特集「画面付き」)"""
-    scr = [it for it in f["items"] if it.get("screen")]
-    if scr:
-        trs = "".join(
-            f'<tr>{feature_thumb(it)}<td>{e(CAT[it["p"]["category"]]["name"])}</td>'
-            f'<td>{e(it["screen"].get("where", ""))}</td><td>{e(it["screen"].get("shows", ""))}</td>'
-            f'<td class="num">{num(it["p"].get("weight_g"), "g")}</td></tr>' for it in scr)
-        return (f'<h2>ひと目で比べる</h2><div class="tscroll"><table class="ctable ftable"><thead><tr><th>機種</th><th>種類</th><th>画面の場所</th>'
-                f'<th>画面に出るもの</th><th>重さ</th></tr></thead><tbody>{trs}</tbody></table></div>')
-    rows = [it for it in f["items"] if it.get("cable")]
-    if not rows:
+    """特集の「ひと目で比べる」表。items に cable か screen があれば、その列で全機種を並べる"""
+    keys = [k for k in FEATURE_COLS if any(it.get(k) for it in f["items"])]
+    if not keys:
         return ""
+    if len(keys) > 1:
+        die(f"特集「{f['title']}」: 比べる項目が {'・'.join(keys)} と混ざっています。1つの特集では1種類にしてください")
+    key = keys[0]
+    missing = [it["p"]["id"] for it in f["items"] if not it.get(key)]
+    if missing:  # 書き忘れた機種が黙って表から消えないように
+        die(f"特集「{f['title']}」: {key} が無い機種があります({', '.join(missing)})")
+    cols = FEATURE_COLS[key]
+    td = lambda v, n: f'<td class="num">{txt(v)}</td>' if n else f'<td>{txt(v)}</td>'
     trs = "".join(
-        f'<tr><th><a class="fthumb" href="#{it["p"]["id"]}">'
-        f'{(chr(60) + "img src=" + chr(34) + e(it["p"]["image"]) + chr(34) + " alt=" + chr(34) + chr(34) + " loading=lazy referrerpolicy=no-referrer>") if it["p"].get("image") else "<i></i>"}'
-        f'<span>{e(it["p"]["maker"])} {e(it["p"]["model"])}</span></a></th>'
-        f'<td>{e(CAT[it["p"]["category"]]["name"])}</td><td>{e(it["cable"].get("kind", ""))}</td>'
-        f'<td>{e(it["cable"].get("length", ""))}</td><td class="num">{e(it["cable"].get("max_w", ""))}</td>'
-        f'<td class="num">{num(it["p"].get("weight_g"), "g")}</td></tr>' for it in rows)
-    return (f'<h2>ひと目で比べる</h2><div class="tscroll"><table class="ctable ftable"><thead><tr><th>機種</th><th>種類</th><th>ケーブルの形</th>'
-            f'<th>長さ</th><th>ケーブルの最大</th><th>重さ</th></tr></thead><tbody>{trs}</tbody></table></div>')
+        f'<tr>{feature_thumb(it)}<td>{e(CAT[it["p"]["category"]]["name"])}</td>'
+        + "".join(td(it[key].get(k), n) for _, k, n in cols)
+        + f'<td class="num">{num(it["p"].get("weight_g"), "g")}</td></tr>' for it in f["items"])
+    head = "".join(f"<th>{h}</th>" for h, _, _ in cols)
+    return (f'<h2>ひと目で比べる</h2><div class="tscroll"><table class="ctable ftable"><thead><tr><th>機種</th><th>種類</th>{head}'
+            f'<th>重さ</th></tr></thead><tbody>{trs}</tbody></table></div>')
 
 
 def build_feature(f: dict) -> str:
