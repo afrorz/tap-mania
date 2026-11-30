@@ -725,6 +725,62 @@ def product_checks(p: dict) -> str:
             f'<div><p class="v9-ck-k">CHECKED</p><div><p>公式情報を見た日 {e(str(p.get("checked") or ""))}</p></div></div></div>')
 
 
+def build_llms(products: list[dict], arts: list[dict], base: str) -> str:
+    """AI 向けのサイト案内(llmstxt.org の形)。人が読む本文と同じ事実だけを並べる"""
+    out = [f"# {SITE['title']}({SITE.get('title_en', '')})", "", f"> {SITE['description']}", "",
+           "仕様の数字は、メーカーの公式ページと取扱説明書から書き写しています。確かめた日は各ページにあります。"
+           f"確かめ方は {base}/about/ 、直した履歴は {base}/fixes/ にあります。", ""]
+    for c in CATS:
+        ps = [p for p in products if p["category"] == c["slug"]]
+        if not ps:
+            continue
+        out += [f"## {c['name']}", ""]
+        out += [f"- [{p['maker']} {p['model']}]({base}{p['url']}): 仕様・出力の配り方・PSE の表示(確かめた日 {p.get('checked', '')})" for p in ps]
+        out.append("")
+    if POSTS:
+        out += ["## 新製品の紹介記事", ""] + [f"- [{a['title']}]({base}{a['url']})" for a in POSTS] + [""]
+    if FEATURES:
+        out += ["## 特集", ""] + [f"- [{f['title']}]({base}{f['url']})" for f in FEATURES] + [""]
+    if arts:
+        out += ["## 疑問に答える記事", ""] + [f"- [{a['title']}]({base}{a['url']})" for a in arts] + [""]
+    out += ["## 比べる道具", "", f"- [比べ表]({base}/compare/): 機種ごとの定格・口数・USB 出力を並べた表",
+            f"- [USB-C の配り方]({base}/usb-c/): 2台目を挿したときの出力の配り方",
+            f"- [ワット数の計算]({base}/tools/watt/): つなぐ機器の合計ワット数を足す道具", ""]
+    return "\n".join(out)
+
+
+def product_ld(p: dict) -> dict:
+    """製品ページの構造化データ(AI と検索が仕様の数字を拾えるように)。データに書いてある数字だけを入れる"""
+    props = []
+    def add(name, value, unit=""):
+        if value not in (None, "", []):
+            props.append({"@type": "PropertyValue", "name": name, "value": value, **({"unitText": unit} if unit else {})})
+    r = p.get("rating") or {}
+    add("定格電圧", r.get("volt"), "V"); add("定格電流", r.get("amp"), "A"); add("最大消費電力", r.get("watt_max"), "W")
+    b = p.get("battery") or {}
+    add("容量", b.get("mah"), "mAh"); add("電力量", b.get("wh"), "Wh"); add("定格容量", b.get("rated_mah"), "mAh")
+    add("入力", b.get("input_w"), "W")
+    u = p.get("usb") or {}
+    if u.get("total_w"):
+        add("USB 合計出力", u.get("total_w"), "W")
+    for port in u.get("ports") or []:
+        add(f'{port.get("name")} 最大出力', port.get("max_w"), "W")
+    add("AC 口数", (p.get("outlets") or {}).get("ac"))
+    add("コードの長さ", (p.get("cord") or {}).get("length_m"), "m")
+    add("大きさ", p.get("size")); add("重さ", p.get("weight_g"), "g"); add("保証", p.get("warranty"))
+    nm = p.get("name") or p["model"]
+    d = {"@context": "https://schema.org", "@type": "Product", "name": nm if nm.startswith(p["maker"]) else f'{p["maker"]} {nm}', "model": p["model"],
+         "brand": {"@type": "Brand", "name": p["maker"]}, "category": CAT[p["category"]]["name"],
+         "url": SITE["base_url"] + p["url"]}
+    if p.get("image"):
+        d["image"] = [p["image"]] + [x["src"] for x in (p.get("images") or [])][:3]
+    if p.get("official_url"):
+        d["sameAs"] = p["official_url"]
+    if props:
+        d["additionalProperty"] = props
+    return d
+
+
 def build_product(p: dict, products: list[dict], arts: list[dict]) -> str:
     """製品ページ(2026-11-24 本人 OK = mock/v9。「スライダーの先と新製品の先でデザインが違う」→ 記事 v7 と同じ1列の形に)。
     記事との違い: 本文の代わりに「特徴」(pitch の見どころ3つ)。PSE・リコールは「確かめたこと」に3行で"""
@@ -832,6 +888,7 @@ def build_product(p: dict, products: list[dict], arts: list[dict]) -> str:
         {"@type": "ListItem", "position": 1, "name": SITE["title"], "item": SITE["base_url"] + "/"},
         {"@type": "ListItem", "position": 2, "name": "比べ表", "item": SITE["base_url"] + "/compare/"},
         {"@type": "ListItem", "position": 3, "name": f'{p["maker"]} {p["model"]}'}]}]
+    ld.append(product_ld(p))
     r = p.get("rating") or {}
     desc = (f'{p["maker"]}「{p["model"]}」の定格' + (f'(最大{r["watt_max"]:,}W)' if r.get("watt_max") else "")
             + "・口数・コード・雷サージ・USB の出力と PSE の表示を、公式ページと取扱説明書から並べました。")
@@ -1852,6 +1909,7 @@ def main() -> None:
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "assets", OUT / "assets")
     urls = ["/", "/q/", "/compare/", "/tools/watt/", "/about/", "/privacy/", "/fixes/"]
+    lastmod = {}  # sitemap の更新日。日付を持つページだけ
     write("index.html", build_index(products, arts))
     for g in [""] + [s for s, _ in SEGS]:
         if g and not seg_items(products, g):
@@ -1865,15 +1923,18 @@ def main() -> None:
     for a in POSTS:
         write(f"p/{a['slug']}/index.html", build_post(a))
         urls.append(a["url"])
+        lastmod[a["url"]] = a.get("updated") or a["date"]
     if FEATURES:
         write("f/index.html", build_feature_index())
         urls.append("/f/")
     for f in FEATURES:
         write(f"f/{f['slug']}/index.html", build_feature(f))
         urls.append(f["url"])
+        lastmod[f["url"]] = f.get("updated") or f["date"]
     for p in products:
         write(f"t/{p['id']}/index.html", build_product(p, products, arts))
         urls.append(p["url"])
+        lastmod[p["url"]] = p.get("checked")
     write("usb-c/index.html", build_usbc(products))
     urls.append("/usb-c/")
     write("compare/index.html", build_compare(products))
@@ -1890,6 +1951,7 @@ def main() -> None:
     for a in arts:
         write(f"q/{a['slug']}/index.html", build_article(a, by_id))
         urls.append(a["url"])
+        lastmod[a["url"]] = a.get("updated") or a["date"]
     write("tools/watt/index.html", build_watt_tool(products, arts))
     write("about/index.html", build_static("about", "このサイトの確かめ方", "充電沼の確かめ方"))
     write("privacy/index.html", build_static("privacy", "プライバシー", "プライバシーと広告について"))
@@ -1899,7 +1961,8 @@ def main() -> None:
                                 '<p><a href="/">トップへ戻る</a></p></div></main>'))
     base = SITE["base_url"].rstrip("/")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"<url><loc>{base}{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if lastmod.get(u) else "") + "</url>\n" for u in urls) + "</urlset>\n")
+    write("llms.txt", build_llms(products, arts, base))
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     write("CNAME", base.split("://", 1)[1] + "\n")
 
