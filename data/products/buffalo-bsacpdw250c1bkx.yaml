@@ -15,7 +15,7 @@ images:   # 製品ページの写真の列(2026-11-23 本人「複数画像・�
 image_credit: "バッファロー 公式サイト"
 official_url: "https://www.buffalo.jp/product/detail/bsacpdw250c1bkx.html"
 manual_url: "https://manual.buffalo.jp/buf-doc/35023277-01.pdf"
-checked: 2026-11-24
+checked: 2026-12-02
 released: "2026-11"
 zukan: {why: "ギミック", hook: "コンセントに直に挿す Qi2 スタンド"}   # トップ「今年の注目」の棚の基準と一言
 
@@ -44,6 +44,8 @@ usb:
 colors: [メタリックブラック, シルキーホワイト]
 warranty: "1年"
 seller_jp: "株式会社バッファロー"
+recall_checked: 2026-12-02
+recall: none
 
 stores: [rakuten, amazon, yahoo]   # プレスリリースで Amazon・楽天市場・Yahoo!ショッピングのバッファロー公式ストア
 q: "BSACPDW250C1"
@@ -59,7 +61,8 @@ note: |
   大きさの書き方は、製品ページが「約60×40×60mm(幅×高さ×奥行、ACプラグ除く)」、取説が「約60×60×40mm(ワイヤレスパッド、電源プラグを折りたたんだ状態)」で、並べ方が違うだけで数字は同じ。
   取説: 金属をはさむと異物検出機能で充電を止める(金属の種類や大きさによっては検出できない)。製品ページ: チルト機構による熱分散、放熱素材、温度センサー内蔵(公式の書き方)。GaN は公式に記載なし。
   発売時期は製品ページ「2026年11月」、プレスリリースで 2026-11-12。
-  消費者庁リコール情報サイトは 2026-11-24 に 504 エラーで引けなかった(recall_checked は空のまま)。
+  消費者庁リコール情報サイトで「BSACPDW250C1」を検索し、該当なし(2026-12-02)。NITE は未確認。
+  2026-12-02 に楽天・Yahoo!・Amazon を「BSACPDW250C1」で検索し、3つともバッファロー公式ストアが 6,990円で出品(楽天は BSACPDW250C1X の1ページで色を選ぶ形、Yahoo! は色ごと、Amazon は色ごと)。
   出典: https://www.buffalo.jp/product/detail/bsacpdw250c1bkx.html ・ https://www.buffalo.jp/product/series/BSACPDW250C1X ・ https://manual.buffalo.jp/buf-doc/35023277-01.pdf ・ https://www.oricon.co.jp/pressrelease/3082479/
 pitch:   # 製品ページの頭の「ここが面白い」(2026-11-24)
   lead: "コンセントに直接挿す充電器の上に、Qi2 25W のワイヤレス充電パッドを載せた1台です。パッドは0〜45°で無段階に傾けられ、側面の USB-C は最大35W の充電器にもなります。"
