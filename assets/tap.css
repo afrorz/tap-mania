@@ -952,3 +952,16 @@ a.sg:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
   .segs { gap: 6px; }
   .sg { height: 36px; padding: 0 12px; gap: 6px; font-size: 13px; }
 }
+
+/* 記事の「ほかの新製品」: PC は本文の列より広げて横4列、スマホは横にスワイプ(2026-12-02 本人) */
+.v7-moreblk { position: relative; left: 50%; width: min(1160px, calc(100vw - 64px)); transform: translateX(-50%); }
+.postgrid.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 1000px) { .postgrid.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .v7-moreblk { left: auto; width: auto; transform: none; margin: 0 -16px; }
+  .v7-moreblk .more-h { padding: 0 16px; }
+  .postgrid.g4 { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 12px; scroll-padding: 0 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .postgrid.g4::-webkit-scrollbar { display: none; }
+  .postgrid.g4 .postcard { scroll-snap-align: start; }
+}

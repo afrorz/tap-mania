@@ -1364,8 +1364,10 @@ def build_post(a: dict) -> str:
     src_html = (post_h2("読んだ資料", "SOURCES") + '<ol class="v7-srcs">' + "".join(
         f'<li><a href="{e(s["url"])}">{e(s["name"])}</a><span>{e(str(s.get("date", "")))}</span></li>' for s in srcs) + "</ol>") if srcs else ""
     intro = bubble(a.get("face", "futsu"), a["intro"]) if a.get("intro") else ""
-    others = [x for x in POSTS if x["slug"] != a["slug"]][:3]
-    more = ('<h2 class="more-h v7-more">ほかの新製品</h2><div class="postgrid">' + "".join(post_card(x) for x in others) + "</div>") if others else ""
+    # PC は横4列(本文より広く取る)、スマホは横にスワイプ(2026-12-02 本人)
+    others = [x for x in POSTS if x["slug"] != a["slug"]][:4]
+    more = ('<section class="v7-moreblk"><h2 class="more-h v7-more">ほかの新製品</h2><div class="postgrid g4">'
+            + "".join(post_card(x) for x in others) + "</div></section>") if others else ""
     # 「広告を含みます」はページの頭の左上でなく、分類と日付の行の右端に1つだけ(11/23 本人。買うボタンの近くには出さない)
     top_ad = '<span class="adnote v7-ad">広告を含みます</span>' if (has_buy(p) and HAS_AFF) else ""
     price = f'<p class="v7-price">{e(p["price"])}<small>掲載時点</small></p>' if p.get("price") else ""
