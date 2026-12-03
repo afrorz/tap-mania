@@ -778,6 +778,17 @@ def product_ld(p: dict) -> dict:
         d["sameAs"] = p["official_url"]
     if props:
         d["additionalProperty"] = props
+    # Google の商品スニペットは offers・review・aggregateRating のどれかが無いと「重大な問題」になる(2026-12-03 Search Console)。
+    # 値段はページに出している price の最初の金額だけを使う。読めない製品は Product を出さない(呼び出し側で外す)
+    m = re.search(r"([\d,]+)円", str(p.get("price") or ""))
+    cur = "JPY"
+    if not m:
+        m = re.search(r"([\d.]+) ?米ドル", str(p.get("price") or ""))
+        cur = "USD"
+    if not m:
+        return None
+    d["offers"] = {"@type": "Offer", "price": m.group(1).replace(",", ""), "priceCurrency": cur,
+                   "url": SITE["base_url"] + p["url"]}
     return d
 
 
@@ -888,7 +899,8 @@ def build_product(p: dict, products: list[dict], arts: list[dict]) -> str:
         {"@type": "ListItem", "position": 1, "name": SITE["title"], "item": SITE["base_url"] + "/"},
         {"@type": "ListItem", "position": 2, "name": "比べ表", "item": SITE["base_url"] + "/compare/"},
         {"@type": "ListItem", "position": 3, "name": f'{p["maker"]} {p["model"]}'}]}]
-    ld.append(product_ld(p))
+    if (pld := product_ld(p)):
+        ld.append(pld)
     r = p.get("rating") or {}
     desc = (f'{p["maker"]}「{p["model"]}」の定格' + (f'(最大{r["watt_max"]:,}W)' if r.get("watt_max") else "")
             + "・口数・コード・雷サージ・USB の出力と PSE の表示を、公式ページと取扱説明書から並べました。")
