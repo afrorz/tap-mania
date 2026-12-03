@@ -1,0 +1,51 @@
+id: cio-flc40g-cc007
+maker: CIO
+model: CIO-FLC40G-CC007
+name: "Flex Cable 40G CtoC 7cm"
+category: cable
+released: "2026-11"   # 2026-11-27 販売開始(PR TIMES)。Amazon・楽天の CIO 公式ストアは予約販売で開始
+image: "https://prcdn.freetls.fastly.net/release_image/43212/721/43212-721-5fd9e3098d3d6efe353e20986ee20f9e-1600x1600.jpg"   # CIO のプレスリリースの画像
+images:   # 製品ページの写真の列。1枚目は image。色はブラックだけ
+  - {src: "https://prcdn.freetls.fastly.net/release_image/43212/721/43212-721-e15e7d11e978f41c725d4291a4f692fd-1000x1500.jpg", alt: "スマホとモバイルバッテリーを重ねてつなぐ"}
+  - {src: "https://prcdn.freetls.fastly.net/release_image/43212/721/43212-721-b249474da02dfbc37f464aa7a689cdc6-1000x1500.jpg", alt: "ノートPCと外付けSSDをつなぐ"}
+  - {src: "https://prcdn.freetls.fastly.net/release_image/43212/721/43212-721-6c1248c61d3151678a63d7bde26c3ed2-1000x1500.jpg", alt: "ノートPCからハブ経由でモニターへ"}
+  - {src: "https://prcdn.freetls.fastly.net/release_image/43212/721/43212-721-65fb6baa2de25b448b845a991e0ea8aa-1000x1500.jpg", alt: "モバイルバッテリーとスマホを持つ手"}
+image_credit: "株式会社CIO(プレスリリース)"
+official_url: "https://prtimes.jp/main/html/rd/p/000000721.000043212.html"   # CIO の公式ストア(cio-store.com)は 12/4 に開けず、公式のプレスリリースを正にした
+checked: 2026-12-04
+
+pse:
+  status: unconfirmed
+  how: "USB ケーブル。プレスリリース・公式ストアの商品ページに PSE の記載なし"
+  date: 2026-12-04
+
+cable:
+  ends: "USB Type-C to C"
+  max_w: 240
+  power: "最大240W(USB Power Delivery 3.1 対応機器間の充電。公式の書き方)"
+  data: "USB4・最大40Gbps(理論値)"
+  video: true
+  length: "ケーブル長 約7cm(コネクタ除く)・全長 約13cm"
+  jacket: "TPE 被覆のフラット形状"
+colors: [ブラック]
+seller_jp: "株式会社CIO(大阪府守口市)"
+recall_checked: 2026-12-04
+recall: none
+
+stores: [rakuten, amazon]   # 楽天は CIO 楽天市場店(machinoomise/cio-flc40g-cc007)、Amazon は B0HPYSDJ3N(販売元 株式会社CIO)。Yahoo! は 12/4 検索で見つからない
+q: "CIO Flex Cable 40G 7cm"
+price: "1,880円(税込・メーカー希望小売価格)"
+note: |
+  映像出力は DisplayPort Alternate Mode 対応・最大8K/60Hz(プレスリリースの製品仕様)。対応する機器が要る。
+  公式ストアの商品ページには「7cmという短いUSB-Cケーブルのため、据置型モニター等への接続では長さが足りない場合があります」「すべての機器で240Wを保証するものではありません」とある。
+  e-Marker・重さ・保証期間は、プレスリリースにも楽天・Amazon の公式ストアの商品ページにも書かれていない。付属品は本製品と取扱説明書(楽天の公式店の仕様欄)。
+  別売の「カラビナ付きケーブルホルダー CtoC」と組み合わせて持ち歩ける(公式)。
+  楽天の CIO 公式店の表示はメーカー希望小売価格 1,881円で、プレスリリースは 1,880円。price はプレスリリースに合わせた。発売記念クーポン(10%OFF・12/4 19:59まで)は一時的な値引きなので書かない。
+  リコールは消費者庁リコール情報サイトで「CIO」を検索し、このケーブルに当たる物はなし(2026-12-04)。NITE は未確認。
+  出典: プレスリリース https://prtimes.jp/main/html/rd/p/000000721.000043212.html ・ 楽天 CIO 公式店 https://item.rakuten.co.jp/machinoomise/cio-flc40g-cc007/ ・ Amazon https://www.amazon.co.jp/dp/B0HPYSDJ3N (いずれも 2026-12-04 取得)
+pitch:
+  lead: "ケーブルの部分が約7cm、コネクタを含めても全長約13cm の USB-C ケーブルです。この短さで、USB4 の最大40Gbps・最大240W の充電・最大8K/60Hz の映像出力の3つに対応しています。"
+  points:
+    - "USB4 で最大40Gbps(理論値)。USB2.0(480Mbps)の規格上約83倍"
+    - "最大240W の充電と、DisplayPort Alternate Mode で最大8K/60Hz の映像出力"
+    - "TPE 被覆のフラット形状。スマホとモバイルバッテリーを重ねてつなぐ使い方を公式が挙げている"
