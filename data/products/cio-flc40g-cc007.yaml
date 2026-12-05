@@ -25,9 +25,15 @@ cable:
   power: "最大240W(USB Power Delivery 3.1 対応機器間の充電。公式の書き方)"
   data: "USB4・最大40Gbps(理論値)"
   video: true
+  thunderbolt: ~   # Thunderbolt 3/4 機器での動作は、プレスリリース・楽天・Amazon のどれにも書かれていない(2026-12-05 確認)
+  usbif: ~         # USB-IF 認証の記載なし。Amazon で並んで出る Amazon ベーシックの USB4 ケーブルは「USB-IF 認証取得」と書いている
   length: "ケーブル長 約7cm(コネクタ除く)・全長 約13cm"
   jacket: "TPE 被覆のフラット形状"
 colors: [ブラック]
+warranty: "CIO 安心保証の対象(期間の記載なし。Amazon の CIO 公式ストアの記載)"
+sources:   # 製品ページの「読んだ資料」に、プレスリリースのあとに並べる
+  - {name: "CIO 楽天市場店 商品ページ", url: "https://item.rakuten.co.jp/machinoomise/cio-flc40g-cc007/"}
+  - {name: "Amazon.co.jp 商品ページ(販売元 株式会社CIO)", url: "https://www.amazon.co.jp/dp/B0HPYSDJ3N"}
 seller_jp: "株式会社CIO(大阪府守口市)"
 recall_checked: 2026-12-04
 recall: none
@@ -38,7 +44,7 @@ price: "1,880円(税込・メーカー希望小売価格)"
 note: |
   映像出力は DisplayPort Alternate Mode 対応・最大8K/60Hz(プレスリリースの製品仕様)。対応する機器が要る。
   公式ストアの商品ページには「7cmという短いUSB-Cケーブルのため、据置型モニター等への接続では長さが足りない場合があります」「すべての機器で240Wを保証するものではありません」とある。
-  e-Marker・重さ・保証期間は、プレスリリースにも楽天・Amazon の公式ストアの商品ページにも書かれていない。付属品は本製品と取扱説明書(楽天の公式店の仕様欄)。
+  e-Marker・重さ・保証期間・Thunderbolt 対応・USB-IF 認証は、プレスリリースにも楽天・Amazon の公式ストアの商品ページにも書かれていない。保証は Amazon の公式ストアに「CIO 安心保証対応」とだけある(2026-12-05)。付属品は本製品と取扱説明書(楽天の公式店の仕様欄)。
   別売の「カラビナ付きケーブルホルダー CtoC」と組み合わせて持ち歩ける(公式)。
   楽天の CIO 公式店の表示はメーカー希望小売価格 1,881円で、プレスリリースは 1,880円。price はプレスリリースに合わせた。発売記念クーポン(10%OFF・12/4 19:59まで)は一時的な値引きなので書かない。
   リコールは消費者庁リコール情報サイトで「CIO」を検索し、このケーブルに当たる物はなし(2026-12-04)。NITE は未確認。
