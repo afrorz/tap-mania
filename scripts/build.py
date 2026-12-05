@@ -487,15 +487,19 @@ def gadget_rows(p: dict) -> list[tuple[str, str]]:
     rows: list[tuple[str, str]] = []
     if p["category"] == "cable":  # 2026-11-21 本人がケーブルも扱う範囲に足した
         c = p.get("cable") or {}
+        # Thunderbolt・USB-IF 認証は、yaml にキーがある物だけ行を出す(高速ケーブルで気にされる所。値が無ければ「記載なし」)
+        # ディスプレイはコネクターに画面が付いた物だけ
+        opt = [(label, txt(c.get(key))) for key, label in (("thunderbolt", "Thunderbolt 対応"), ("usbif", "USB-IF 認証")) if key in c]
         return [
             ("コネクター", txt(c.get("ends"))),
             ("最大の電力", txt(c.get("power"))),
             ("データ転送", txt(c.get("data"))),
             ("映像出力", yesno(c.get("video"))),
             ("e-Marker", yesno(c.get("emarker"))),
+        ] + opt + [
             ("長さ", txt(c.get("length"))),
             ("被ふく・コネクター", txt(c.get("jacket"))),
-            ("ディスプレイ", txt(c.get("display"))),
+        ] + ([("ディスプレイ", txt(c.get("display")))] if c.get("display") else []) + [
             ("色", txt("・".join(p.get("colors") or []))),
             ("保証", txt(p.get("warranty"))),
             ("国内の販売者", txt(p.get("seller_jp"))),
@@ -835,10 +839,11 @@ def build_product(p: dict, products: list[dict], arts: list[dict]) -> str:
         seen.add(k)
         (none if re.sub(r"<[^>]+>", "", v).strip() == "記載なし" else have).append((k, v))
     plate = (post_h2("全部の数字", "SPEC SHEET")
-             + '<p class="v7-note">メーカー公式ページと取扱説明書に書かれている値だけです。</p><div class="v7-plate"><dl>'
+             + f'<p class="v7-note">{"メーカー公式ページと取扱説明書" if p.get("manual_url") else "メーカーの公式資料"}に書かれている値だけです。</p><div class="v7-plate"><dl>'
              + "".join(f"<div><dt>{e(k)}</dt><dd>{v}</dd></div>" for k, v in have) + "</dl>"
              + (f'<p class="v7-none">公式に記載なし: {"・".join(e(k) for k, _ in none)}</p>' if none else "") + "</div>")
-    srcs = [(f'{p["maker"]} 公式の製品ページ', p["official_url"])] + ([("取扱説明書(PDF)", p["manual_url"])] if p.get("manual_url") else [])
+    src_name = f'{p["maker"]} のプレスリリース(PR TIMES)' if "prtimes.jp" in p["official_url"] else f'{p["maker"]} 公式の製品ページ'
+    srcs = [(src_name, p["official_url"])] + [(s["name"], s["url"]) for s in (p.get("sources") or [])] +([("取扱説明書(PDF)", p["manual_url"])] if p.get("manual_url") else [])
     src_html = (post_h2("読んだ資料", "SOURCES") + '<ol class="v7-srcs">'
                 + "".join(f'<li><a href="{e(u)}">{e(n)}</a><span></span></li>' for n, u in srcs) + "</ol>")
     art = post_for(p)
