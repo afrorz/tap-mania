@@ -31,11 +31,14 @@ cable:
   data: "Hi-Speed USB(USB2.0)・最大 480Mbps(理論値)"
   video: false
   emarker: true
+  usbif: ~   # USB-IF 認証は公式の製品ページ・資料に記載なし(2026-12-05 確認)。USB2.0 のケーブルなので Thunderbolt の行は出さない
   length: "約1m(コネクター含まず)・ケーブル太さ 約4.2mm"
   jacket: "やわらかくなめらかなシリコン素材。金メッキピン、ツイストペアケーブル(通信線)。コネクターに仕様の印字(480Mbps / USB2.0・240W / Alt mode ×)"
   display: "コネクター部のディスプレイに、接続した機器間の充電電力値がリアルタイムで数字で出る。満充電に近づくと値が小さくなり、0W と出ることもある(公式の書き方)"
 colors: [ブラック, ホワイト]
 warranty: "1年間"
+sources:
+  - {name: "エレコム ニュースリリース(2026-01-27)", url: "https://www.elecom.co.jp/news/new/20260127-05/"}
 seller_jp: "エレコム株式会社"
 recall_checked: 2026-11-24
 recall: none
@@ -52,6 +55,7 @@ note: |
   eMarker は特長欄とリリースに「搭載」とある(仕様欄には項目なし)。映像出力(DisplayPort Alternate Mode)には対応していない。
   売り場: 楽天・Yahoo! に出ている。Amazon は検索の1件目が「エレコム USB Type C ケーブル 1m 240W PD対応 液晶ディスプレイ 電力表示 … シリコン素材」(B0FKB773R1)。
   消費者庁リコール情報サイトで「エレコム」を引いた15件に、この型番は無い(2026-11-24)。NITE はまだ引いていない。
+  重さは製品ページの仕様欄に無い(2026-12-05 確認。通販の表示は使わない)。
   出典: 製品ページ https://www.elecom.co.jp/products/MPA-CCW10BK.html ・ リリース https://www.elecom.co.jp/news/new/20260127-05/
 pitch:   # 製品ページの頭の「特徴」(2026-11-24)
   lead: "USB-C ケーブルのコネクター部に小さなディスプレイがあり、つないだ機器のあいだで流れている充電の電力が数字で出ます。満充電に近づくと数字が小さくなっていくので、充電の終わりどきも見て分かります。"

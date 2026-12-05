@@ -499,6 +499,7 @@ def gadget_rows(p: dict) -> list[tuple[str, str]]:
         ] + opt + [
             ("長さ", txt(c.get("length"))),
             ("被ふく・コネクター", txt(c.get("jacket"))),
+            ("重さ", num(p.get("weight_g"), "g")),
         ] + ([("ディスプレイ", txt(c.get("display")))] if c.get("display") else []) + [
             ("色", txt("・".join(p.get("colors") or []))),
             ("保証", txt(p.get("warranty"))),
