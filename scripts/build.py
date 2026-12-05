@@ -25,6 +25,31 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 CFG = yaml.safe_load((ROOT / "config" / "site.yaml").read_text(encoding="utf-8"))
 SITE = CFG["site"]
+
+
+# 紹介リンク(rel に sponsored が付いた a)が押されたら、ページ・ストア・置き場所・商品を送る(2026-12-05〜 本人「入れる」)。
+# もしもの報告はサイト別までで、どのページのどの商品かが分からないため。GT の click_beacon と同じ作りで、
+# 受け口は x-poster の関数 gtClick(Origin でサイトを見分け、Firestore の siteClicks・siteClickDays に数える)。
+# 商品はリンク先の URL から取る(Amazon の探す言葉 k=・/dp/ の番号・楽天の探す言葉や商品ページ・Yahoo の p=)。
+# リンクの href は書き換えない(Amazon の規約で転送・偽装リンクを避ける)。site.yaml の click_beacon_url が空なら何も出さない。
+CLICK_BEACON_JS = r"""<script>(function(){var U=__URL__;
+function key(h){var u=h,i=h.search(/(url|a8ejpredirect)=http/);if(i>=0)u=h.slice(h.indexOf('http',i));
+for(var n=0;n<2;n++){try{u=decodeURIComponent(u)}catch(x){}}var m;
+if(m=u.match(/[?&]k=([^&#]+)/))return m[1].replace(/\+/g,' ');if(m=u.match(/\/dp\/([A-Z0-9]{10})/))return m[1];
+if(m=u.match(/search\/mall\/([^\/?#]+)/))return m[1].replace(/\+/g,' ');if(m=u.match(/[?&]p=([^&#]+)/))return m[1].replace(/\+/g,' ');
+if(m=u.match(/item\.rakuten\.co\.jp\/([^?#]+)/))return m[1];return u.replace(/^https?:\/\//,'').split(/[?#]/)[0];}
+function f(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a||!navigator.sendBeacon)return;
+var h=a.href,d=h;try{d=decodeURIComponent(h)}catch(x){}
+var st=/amazon\./.test(d)?'amazon':/rakuten\./.test(d)?'rakuten':/yahoo\./.test(d)?'yahoo':'other';
+var wh=a.getAttribute('data-where')||'body';
+try{navigator.sendBeacon(U,JSON.stringify({p:location.pathname,s:st,w:String(wh).toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,24),i:key(h).slice(0,120)}))}catch(x){}}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',function(e){if(e.button===1)f(e)},true);
+})();</script>"""
+
+
+def click_beacon() -> str:
+    url = str(SITE.get("click_beacon_url") or "").strip()
+    return CLICK_BEACON_JS.replace("__URL__", json.dumps(url)) if url else ""
 CATS = CFG["categories"]
 CAT = {c["slug"]: c for c in CATS}
 TODAY = dt.date.today()
@@ -292,6 +317,7 @@ def page(*, title: str, desc: str, path: str, body: str, current: str = "", imag
     <span>{ad_line}</span>
   </div>
 </footer>
+{click_beacon()}
 </body>
 </html>
 """
@@ -1898,6 +1924,10 @@ def build_static(name: str, title: str, desc: str) -> str:
                  "ブラウザの設定で Cookie を無効にすると、収集を拒否できます。"
                  "詳しくは[Google のポリシー](https://policies.google.com/technologies/partner-sites?hl=ja)をご覧ください。\n"
                  if SITE.get("analytics_id") else "")
+    if SITE.get("click_beacon_url"):  # 2026-12-05〜 紹介リンクのクリック計測(click_beacon)
+        analytics += ("\n## 紹介リンクのクリック数\n\n紹介リンクが押されたときは、どのページのどの商品のリンクか"
+                      "(ページの場所・ストアの種類・リンク先の商品名)だけを運営者のサーバーに送り、回数を数えています。"
+                      "個人を特定する情報は送りません。\n")
     ads = ("紹介しているストアへのリンクの一部はアフィリエイトリンク(もしもアフィリエイト経由の " + AFF_SHOPS + ")です。"
            "リンクから買い物をされると、運営者に紹介料が入ることがあります。紹介料の有無で、載せる製品や書く内容は変えません。"
            if HAS_AFF else "いまはストアへのリンクに紹介料はついていません。紹介料がつくようになったら、このページと各ページに表示します。")
