@@ -17,6 +17,8 @@ site:
   cf_analytics_token: ""  # Cloudflare Web Analytics。空なら出さない
   # GA4。本人がプロパティを新しく作って入れる(GT・Cozy Desk の ID を流用しない)。空ならタグも説明も出ない
   analytics_id: "G-X1VNCB88QJ"  # GA4 プロパティ「充電沼 Charge Mania」(2026-11-16 作成)
+  # 紹介リンクのクリック計測の受け口(x-poster の gtClick。2026-12-05〜)。空なら出さない
+  click_beacon_url: "https://asia-northeast1-tamakostock.cloudfunctions.net/gtClick"
   search_console_verification: ""
   stale_days: 180         # checked がこれより古い製品は、ビルド時に警告を出す
 
