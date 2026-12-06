@@ -16,7 +16,7 @@ images:   # 製品ページの写真の列。1枚目は image
 image_credit: "Anker 公式サイト"
 official_url: "https://www.ankerjapan.com/products/a110r"
 manual_url: "https://lp.ankerjapan.com/hubfs/aoos/manual/A110RManual.pdf"
-checked: 2026-11-24
+checked: 2026-12-07
 released: "2026-11"
 zukan: {why: "ギミック", hook: "冷却ファンが回るバッテリー"}   # トップ「今年の注目」の棚の基準と一言
 
