@@ -1622,6 +1622,7 @@ FACE_LABEL = {"ac": "AC", "c": "C", "a": "A", "cable": "ケーブル", "wl": "�
 
 
 PICKS_MAX = 6
+SLIDE_NEW = 2   # 横スライドの先頭に自動で入れる、新しい新製品記事の数
 
 
 def pick_slides(products: list[dict]) -> str:
@@ -1636,11 +1637,25 @@ def pick_slides(products: list[dict]) -> str:
     # 出すのは上から6つまで(2026-11-23 本人「スライダーに表示させるガジェットは最大6個で」)。7つ目からは控え
     if len(picks) > PICKS_MAX:
         print(f"横スライドは上から {PICKS_MAX} つだけ出す。控え: {', '.join(str(x.get('id')) for x in picks[PICKS_MAX:])}")
+    # 先頭の2枠は、いちばん新しい新製品記事を自動で入れる(2026-12-07 本人「スライダーの商品に変化がないと、更新がないサイトと思われる」)。
+    # 残りの枠は picks.yaml の上から。記事が足されるたびに先頭が入れ替わる
+    newest = sorted(POSTS, key=lambda a: str(a["date"]), reverse=True)[:SLIDE_NEW]
+    auto = []
+    for a in newest:
+        hook = catch(a)
+        hook = hook.replace("、", "、<br>", 1) if "、" in hook else hook
+        auto.append({"id": a["p"]["id"], "hook": hook, "new": a["date"], "auto": True})
+    auto_ids = {x["id"] for x in auto}
+    picks = auto + [x for x in picks if x.get("id") not in auto_ids]
     for i, x in enumerate(picks[:PICKS_MAX]):
         p = by_id.get(x.get("id"))
         if not p:
             die(f"data/picks.yaml: {x.get('id')} が data/products にありません")
         a = post_of.get(p["id"])
+        if x.get("auto"):
+            x["face"] = ["c", "line", "c"] if p["category"] == "cable" else re.findall(r'pf-i pf-(\w+)', port_face(p))[:6]
+            d = x["new"]
+            kind = f'新製品 · {d.month}/{d.day}' if hasattr(d, "month") else "新製品"
         href = a["url"] if a else p["url"]
         im = post_images(a)[0]["src"] if a and post_images(a) else p.get("image")
         face = "".join(f'<span class="pf-i pf-{k}"><i aria-hidden="true"></i><small>{FACE_LABEL.get(k, k)}</small></span>'
@@ -1649,7 +1664,7 @@ def pick_slides(products: list[dict]) -> str:
             f'<li class="sl{" cover" if x.get("cover") else ""}" style="--sl-bg:{e(x.get("bg") or "#E4E6EA")}"><a href="{href}">'
             f'<div class="sl-ph"><img src="{e(im or "")}" alt="{e(p["maker"])} {e(p["model"])}" referrerpolicy="no-referrer"'
             f' loading="{"eager" if i < 4 else "lazy"}"></div>'
-            f'<div class="sl-cap"><p class="sl-k">{e(CAT[p["category"]]["name"])}</p><p class="sl-hook">{x["hook"]}</p>'
+            f'<div class="sl-cap"><p class="sl-k">{e(kind) if x.get("auto") else e(CAT[p["category"]]["name"])}</p><p class="sl-hook">{x["hook"] if not x.get("auto") else e(x["hook"]).replace("、&lt;br&gt;", "、<br>")}</p>'
             f'<p class="sl-n">{e(p["maker"])} {e(p["model"])}</p>'
             f'<div class="sl-row"><div class="pf">{face}</div><span class="sl-f">{e(x.get("fact") or "")}</span></div></div></a></li>')
     if len(items) < 4:
@@ -1955,8 +1970,9 @@ def main() -> None:
     arts = load_articles(products)
     POSTS[:] = load_posts(by_id)
     FEATURES[:] = load_features(by_id)
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    if OUT.exists():  # 中身だけ消す(public 自体は、開発サーバーが開いていると Windows では消せない)
+        for x in OUT.iterdir():
+            shutil.rmtree(x) if x.is_dir() else x.unlink()
     shutil.copytree(ROOT / "assets", OUT / "assets")
     urls = ["/", "/q/", "/compare/", "/tools/watt/", "/about/", "/privacy/", "/fixes/"]
     lastmod = {}  # sitemap の更新日。日付を持つページだけ
