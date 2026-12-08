@@ -1,0 +1,76 @@
+id: hobonichi-pocke
+maker: ほぼ日
+model: "POCKé"
+name: "POCKé(ポッケ)準固体電池採用マグネット式ワイヤレスモバイルバッテリー"
+category: battery
+image: "https://www.1101.com/store/pocke/images/about/item1-v2.webp"   # ウェーブ柄のカバー。文字の入っていない公式写真
+images:   # 公式サイト(about.html)の写真。文字入りの宣伝画像・取説の画像は入れない
+  - {src: "https://www.1101.com/store/pocke/images/about/item2-v2.webp", alt: "リボン柄のカバーに iPhone を入れたところ"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item3-v2.webp", alt: "タータンチェック柄のカバー"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item4-v2.webp", alt: "千鳥柄のカバーと白い本体"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item11.webp", alt: "ブラック", color: "ブラック"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item15.webp", alt: "イエロー", color: "イエロー"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item17.webp", alt: "カーキ", color: "カーキ"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item13.webp", alt: "ブルー", color: "ブルー"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item12.webp", alt: "リボン柄", color: "リボン柄"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item14.webp", alt: "ウェーブ柄", color: "ウェーブ柄"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item16.webp", alt: "千鳥柄", color: "千鳥柄"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item18.webp", alt: "タータンチェック柄", color: "タータンチェック柄"}
+  - {src: "https://www.1101.com/store/pocke/images/about/item6.webp", alt: "カバーを外した本体(ブラック)"}
+  - {src: "https://www.1101.com/store/pocke/images/about/qi2-body.webp", alt: "本体のマグネット面"}
+  - {src: "https://www.1101.com/store/pocke/images/about/img1.webp", alt: "トートバッグに付けて持ち歩く"}
+  - {src: "https://www.1101.com/store/pocke/images/about/img2-sp.webp", alt: "カラビナで吊り下げたところ"}
+image_credit: "ほぼ日 公式サイト"
+official_url: "https://www.1101.com/store/pocke/about.html"
+manual_url: ""
+checked: 2026-12-09
+released: 2026-12-01
+
+pse:
+  status: unconfirmed
+  mark: round
+  how: "公式サイトの「安全認証」の欄に「POCKeはPSE適合商品です」と書かれているが、PSE マークの画像と届出事業者名は確かめられていない。プレスリリースの商品仕様には PSE の記載なし"
+  date: 2026-12-09
+
+battery:
+  mah: 5000
+  wh: 18
+  rated_mah: "5V/3000mAh、9V/1650mAh、12V/1250mAh(定格出力容量)"
+  cell: "準固体リチウムイオン電池 3.6V(電解質をゼリー状にしたもの、公式の書き方)"
+  input_w: 16.2   # USB-C 5V/3A・9V/1.8A
+  safety: "過充電(電圧/電流)保護、過放電(電圧/電流)保護、短絡(ショート)保護、温度保護、異物検出(公式の商品仕様)"
+size: "約98 × 17 × 158mm"
+weight_g: 165
+usb:
+  ports:
+    - {name: "マグネット式ワイヤレス(Qi2)", type: wireless, max_w: 15}   # 定格出力 5W/7.5W/10W/15W。USB-C は本体の充電用(入力だけ)
+  total_w: 15
+colors: [ブラック, イエロー, カーキ, ブルー, リボン柄, ウェーブ柄, 千鳥柄, タータンチェック柄]   # カバーの種類(12/1 時点で8種)
+seller_jp: "株式会社ほぼ日"
+recall_checked: 2026-12-09
+recall: none
+
+stores: []   # 12/9 時点で楽天・Amazon・Yahoo! に無い。ほぼ日ストアと直営の2店だけ
+shop: {name: "ほぼ日ストア", url: "https://www.1101.com/store/pocke/lineup.html"}
+price: "本体+カバー 9,900円(税込)から。本体のみ 7,260円、つけかえカバーのみ 2,640円(ほぼ日ストア)"
+note: |
+  2026-11-18 のプレスリリース(PR TIMES)で発表、2026-12-01 11時にほぼ日ストア・TOBICHI東京・ほぼ日手帳ストア 東京駅店で発売。
+  公式ストアの表記は「POCKe」、プレスリリースは「POCKé」。
+  出力はワイヤレス(Qi2)だけ。商品仕様の定格出力は「[WIRELESS] 5W/7.5W/10W/15W」で、USB-C は定格入力「5V/3A・9V/1.8A」だけが書かれている。よくある質問に「スマートフォンへの有線給電ができない」の項目がある。
+  充電時間は空から満充電まで約130分(PD18W充電器のとき)。使用回数は約2000回。使える温度は放電時 -10〜45℃、充電時 0〜35℃。機内持ち込み可(預け入れは不可)。
+  製品寿命は液体電池の約4倍(プレスリリース)。JBRC 加入。
+  対応機種は iPhone 12〜17 シリーズ・iPhone Air・iPhone 17e(公式サイト、2026-12-03 時点)。ほかの MagSafe・Qi2 対応スマホは動作保証の対象外。ケースは MagSafe 対応の物だけ。
+  本体とカバーを組み合わせて使う商品で、カバーだけでは使えない。カバーはプレーンキルト(カーキ・ブルー・イエロー・ブラック)とプリントキルト(ウェーブ・タータンチェック・千鳥・リボン)の8種、どれも本体とセットで 9,900円。
+  付属品: カラビナ、クイックスタート(保証付)、カバー交換アシストパーツ、アタッチメントパーツ、USB-C to C ケーブル(約30cm)。ショルダーストラップ(3,520円)とハンドストラップ(2,420円)は別売り。
+  防水ではなく、カバーの洗濯(水洗い)もできない(公式の注意書き)。
+  プロダクトデザインは株式会社COLOR(プレスリリース)。
+  本体の色の選択肢(ブラック・ホワイト)はストアの URL と写真から読めるだけで、本文には書かれていない。
+  安全認証の欄には FCC・CE・PSE・RoHS のマークの説明がある。
+  消費者庁リコール情報サイトで「ほぼ日」を引いて該当なし(2026-12-09。NITE は引いていない)。
+  出典: https://www.1101.com/store/pocke/about.html ・ https://www.1101.com/store/pocke/lineup.html ・ https://prtimes.jp/main/html/rd/p/000000521.000043019.html
+pitch:
+  lead: "キルトの布のポケットにiPhoneを差し込むと、中のマグネットにくっついて充電が始まるモバイルバッテリーです。電池は準固体リチウムイオン電池の5000mAhで、ワイヤレス(Qi2)で最大15Wを出します。"
+  points:
+    - "布のカバーは付け替えでき、発売時は無地4色と柄4種の8種類"
+    - "角のない丸い形で、約98×17×158mm・約165g。カラビナでバッグに下げられる"
+    - "充電はワイヤレスだけ。USB-C は本体を充電するための口(最大 9V/1.8A)"
