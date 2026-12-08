@@ -185,6 +185,12 @@ def store_buttons(p: dict, where: str) -> str:
     """買うボタン"""
     only = shop_list(p)
     if not only:
+        # 大手の通販に無く、メーカーの直販だけで売っている物(2026-12-09 ほぼ日 POCKé)。紹介料の無い、ふつうのリンク
+        shop = p.get("shop")
+        if shop:
+            return ('<p class="nobuy">楽天・Amazon・Yahoo!ショッピングでは売っていません。</p>'
+                    f'<div class="btns"><a class="btn" href="{e(shop["url"])}" target="_blank" rel="noopener" '
+                    f'data-store="shop" data-where="{e(where)}">{e(shop["name"])}で見る</a></div>')
         return '<p class="nobuy">楽天・Amazon・Yahoo!ショッピングでは、まだ売っていません。</p>'
 
     bad = [s for s in only if s not in {k for k, _, _ in STORES}]
