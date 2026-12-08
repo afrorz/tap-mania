@@ -1,0 +1,63 @@
+id: elecom-acdc-pd13365bk
+maker: エレコム
+model: ACDC-PD13365BK
+name: "JAPAN-ENGINEERED USB Power Delivery 65W AC充電器(C×1)"
+category: charger
+image: "https://www.elecom.co.jp/photo/p01/ACDC-PD13365BK_01.jpg"
+images:   # 製品ページの写真の列。1枚目は image。21・22(パッケージ)と文字の宣伝画像は入れない
+  - {src: "https://www.elecom.co.jp/photo/p31/ACDC-PD13365BK_31.jpg", alt: "横から見たところ"}
+  - {src: "https://www.elecom.co.jp/photo/p32/ACDC-PD13365BK_32.jpg", alt: "USB-C ポートの面"}
+  - {src: "https://www.elecom.co.jp/photo/p33/ACDC-PD13365BK_33.jpg", alt: "プラグを起こしたところ"}
+  - {src: "https://www.elecom.co.jp/photo/p34/ACDC-PD13365BK_34.jpg", alt: "手に持った大きさ"}
+  - {src: "https://www.elecom.co.jp/photo/p35/ACDC-PD13365BK_35.jpg", alt: "電源タップからノートPCを充電"}
+  - {src: "https://www.elecom.co.jp/photo/p36/ACDC-PD13365BK_36.jpg", alt: "電源タップからスマホを充電"}
+  - {src: "https://www.elecom.co.jp/photo/p37/ACDC-PD13365BK_37.jpg", alt: "ポーチに入れて持ち運ぶ"}
+  - {src: "https://www.elecom.co.jp/photo/p38/ACDC-PD13365BK_38.jpg", alt: "シボ加工の表面"}
+  - {src: "https://www.elecom.co.jp/photo/p44/ACDC-PD13365BK_44.jpg", alt: "ノートPCにつないで作業する場面"}
+image_credit: "エレコム 公式サイト"
+official_url: "https://www.elecom.co.jp/products/ACDC-PD13365BK.html"
+checked: 2026-12-09
+released: "2026-11"
+
+pse:
+  status: unconfirmed
+  mark: diamond
+  how: "製品ページの仕様欄に「◇PSE 特定電気用品」、特長欄に「電気用品安全法(PSE)認証品」の文字だけ。届出事業者名・登録検査機関名は書かれていない。公式画像 33 に本体の表示が写っているが、文字は読めない。取扱説明書の PDF は製品ページから直接開けなかった"
+  date: 2026-12-09
+
+input: "AC100V～240V、50/60Hz、1.7A"
+size: "幅約41.1 × 奥行約36 × 高さ約40mm"
+weight_g: 93
+usb:
+  ports:
+    - {name: "USB Type-Cポート", type: C, max_w: 65}
+  total_w: 65
+  pd: true
+  pps: true
+  gan: true
+colors: [ブラック]
+warranty: "4年間"
+seller_jp: "エレコム株式会社"
+recall_checked: 2026-12-09
+recall: none
+
+stores: [rakuten]   # 12/9 楽天のエレコム公式店に ACDC-PD13365BK。Yahoo! は検索で出てこない。Amazon は Chrome から開けず確かめられなかった
+q: "ACDC-PD13365BK"
+price: "5,980円(税込・店頭実勢価格。2026-11-25 のリリース)"
+note: |
+  出力(仕様欄): 5V/9V/15V 3A・20V 3.25A(最大65W)、AVS 9V～15V 3A・15V～20V 3.25A(最大65W)、PPS 5V～21V 3.25A(最大65W)。認証規格は USB Power Delivery 3.2、USB-IF 正規認証品。MagSafe 3 ケーブルでの MacBook の充電、Nintendo Switch 2 / Switch / Switch Lite の充電に対応と書かれている。充電ケーブルは付属しない。
+  GaN Core(特長欄): 新型 IC。これまで電源回路に必要だった「補助巻線回路」を不要にし、周辺回路をまとめて部品点数を減らした、という説明。日本の電源技術メーカーとの協業(社名は書かれていない)。4層基板で熱を面に分散、放熱シートの位置・形まで設計した、とある。
+  効率と温度のグラフは、比較対象が当社従来モデル ACDC-PD8565BK(効率は共同開発メーカーで測定、温度は横浜イノベーションハブで周囲25℃・65W 連続2時間後の表面温度)。グラフは画像だけで、12/4 に「電力損失量と効率の算出条件に一部相違があり、同一条件で比較できるグラフに修正」と訂正が出ている。数字は写していない。
+  プラグについては公式の中で食い違う: 仕様欄は「90度スイング構造」、特長欄と特設ページは「折りたためるプラグ」と書いている。
+  プラグが2通りに書かれているので foldable_plug は書いていない。
+  従来モデル ACDC-PD8565BK(製品ページの仕様欄): 幅約45.2×奥行約38.1×高さ約43.8mm、約98g、使用温度 -10℃～25℃、保証1年、PPS 5V～16V/5V～21V、AVS の記載なし。
+  使用温度 0℃～40℃。日本国内専用。
+  発売: リリース(2026-11-25)で「2026年11月下旬より、家電量販店などで発売」。同じ日にダイレクトショップで数量限定の特別価格。製品ページの標準価格は 8,547円(税込)。リリースでは「販売チャンネルが異なる同一仕様の製品」として EC-AC13365BK も同時に発売とあるが、製品ページは見つけていない。
+  消費者庁・経産省のリコール情報を型番で検索して該当なし(2026-12-09、ウェブ検索で)。
+  出典: 製品ページ https://www.elecom.co.jp/products/ACDC-PD13365BK.html ・ 特設ページ https://www.elecom.co.jp/pickup/contents/00134/ ・ リリース https://prtimes.jp/main/html/rd/p/000001616.000026881.html ・ 従来モデル https://www.elecom.co.jp/products/ACDC-PD8565BK.html
+pitch:
+  lead: "エレコムが日本の電源技術メーカーと組んで作った、USB-C 1口・最大65W の充電器です。新しい IC「GaN Core」で電源回路の「補助巻線回路」をなくし、部品を減らした分で、約41.1×36×40mm・約93g に収めています。"
+  points:
+    - "最大65W。USB PD 3.2 の AVS(9V～20V)と PPS(5V～21V)にも対応する"
+    - "従来の65W(ACDC-PD8565BK)の約98g・使用温度 25℃まで から、約93g・40℃まで に"
+    - "保証は4年間(従来モデルは1年間)"
