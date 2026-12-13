@@ -1,0 +1,92 @@
+id: anker-a1a05
+maker: Anker
+model: A1A05
+name: "Anker Nano Charging Station (6-in-1, 150W)"
+category: charger
+image: "https://www.ankerjapan.com/cdn/shop/files/A1A05NZ1_Lising_Main.jpg"
+images:   # 製品ページの写真の列。1枚目は image
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/A1A05NZ1_Lising_Sub_1.jpg", alt: "USB-C 4つと USB-A 2つの面"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/A1A05NZ1_PA__2_1_SP_46ebdfb0-8617-44af-b597-273d9c845dd4.jpg", alt: "iPhone 17 と設置面積・厚さ約22mmの比べ"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/A1A05NZ1_Lising_Sub_3.jpg", alt: "鞄のサイドポケットに入れた様子"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/A1A05NZ1_Lising_Sub_2.jpg", alt: "ノートPCとスマホを同時に充電"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/A1A05NZ1_Lising_Sub_5.jpg", alt: "45度に傾いたプラグ"}
+image_credit: "Anker 公式サイト"
+official_url: "https://www.ankerjapan.com/products/a1a05"
+manual_url: "https://lp.ankerjapan.com/hubfs/aoos/manual/A1A05Manual.pdf"
+checked: 2026-12-14
+released: "2026-12"
+
+pse:
+  status: unconfirmed
+  mark: diamond
+  how: "製品ページ・取扱説明書(PDF 9ページ)・公式の製品写真で、PSE マーク・届出事業者名・登録検査機関名を見つけられなかった。本体の表示を写した公式画像も無い(2026-12-14)"
+  date: 2026-12-14
+
+input: "100-240V~, 2.3A, 50-60Hz"
+size: "約149.5 × 67.5 × 22mm"
+weight_g: 290
+foldable_plug: true
+cable_note: "AC 側は本体から出る電源コード 約1.5m(プラグ部を除く)。プラグは折りたためて、45度の傾きが付いている"
+usb:
+  ports:
+    - {name: C1, type: C, max_w: 100}
+    - {name: C2, type: C, max_w: 100}
+    - {name: C3, type: C, max_w: 45}
+    - {name: C4, type: C, max_w: 45}
+    - {name: A1, type: A, max_w: 12}
+    - {name: A2, type: A, max_w: 12}
+  total_w: 150
+  sharing:
+    - {use: "C1+C2(ノートPC+スマホ・Samsung以外)", out: "100W+50W"}
+    - {use: "C1+C2(ノートPC+スマホ・Samsung)", out: "90W+60W"}
+    - {use: "C1+C2(ノートPC+ノートPC)", out: "75W+75W"}
+    - {use: "C1+USB-A(ノートPC+小型デバイス)", out: "100W+12W"}
+    - {use: "C1+C3", out: "100W+45W"}
+    - {use: "C3+C4", out: "45W+45W"}
+    - {use: "C3+A1", out: "45W+12W"}
+    - {use: "A1+A2", out: "合計12W(2口で分け合う)"}
+    - {use: "C1+C2+C3(ノートPC+スマホ×2・Samsung以外)", out: "100W+30W+20W"}
+    - {use: "C1+C3+C4(ノートPC+スマホ×2・Samsung以外)", out: "100W+25W+25W"}
+    - {use: "C1+C2+C3(ノートPC+スマホ×2・Samsung)", out: "85W+45W+20W"}
+    - {use: "C1+C2+C4(ノートPC+スマホ×2・Samsung)", out: "85W+45W+20W"}
+    - {use: "C1+C2+C3(ノートPC×2+スマホ・Samsung以外)", out: "65W+65W+20W"}
+    - {use: "C1+C2+USB-A(ノートPC×2+小型デバイス)", out: "69W+69W+12W"}
+    - {use: "C1+C2+USB-A(ノートPC+スマホ・Samsung以外+小型デバイス)", out: "100W+38W+12W"}
+    - {use: "C3+C4+USB-A", out: "45W+45W+12W"}
+    - {use: "C1+C2+C3+C4(ノートPC×2+スマホ×2)", out: "55W+55W+20W+20W"}
+    - {use: "C1+C2+C3+C4(ノートPC+スマホ×3・Samsung以外)", out: "80W+30W+20W+20W"}
+    - {use: "C1+C2+C3+C4(ノートPC+スマホ×3・Samsung)", out: "65W+45W+20W+20W"}
+    - {use: "C1+C2+C3+USB-A(ノートPC×2+スマホ・Samsung以外+小型デバイス)", out: "59W+59W+20W+12W"}
+    - {use: "C1+C2+C3+USB-A(ノートPC+スマホ×2・Samsung以外+小型デバイス)", out: "98W+20W+20W+12W"}
+    - {use: "C1+C2+C3+USB-A(ノートPC+スマホ×2・Samsung+小型デバイス)", out: "88W+30W+20W+12W"}
+    - {use: "C1〜C4+USB-A(ノートPC×2+スマホ×2・Samsung以外+小型デバイス)", out: "49W+49W+20W+20W+12W"}
+    - {use: "C1〜C4+USB-A(ノートPC+スマホ×3・Samsung以外+小型デバイス)", out: "78W+20W+20W+20W+12W"}
+    - {use: "C1〜C4+USB-A(ノートPC+スマホ×3・Samsung+小型デバイス)", out: "73W+25W+20W+20W+12W"}
+    - {use: "C1+C3+C4+A1+A2(ノートPC+スマホ×2・Samsung以外+小型デバイス×2)", out: "98W+20W+20W+12W"}
+  sharing_source: "取扱説明書 p.3〜9「電力配分」の図(1〜6ポート使用時)。USB-A の 12W は図では「12W shared」で、A1・A2 の合計。2〜6ポートとも合計は最大150W(取説の仕様)"
+colors: [ダークグレー]
+warranty: "18ヶ月(Anker で会員登録すると +6ヶ月)"
+seller_jp: "アンカー・ジャパン株式会社"
+recall_checked: 2026-12-14
+recall: none
+
+stores: [rakuten, amazon, yahoo]
+q: "Anker Nano Charging Station 150W"
+price: "11,990円(税込・Anker Japan 公式オンラインストア)"
+note: |
+  型番は A1A05NZ1(ダークグレー)。製品ページの発売月は「2026年12月」。
+  1ポートのとき(取説の仕様): C1・C2 は 5V⎓3A / 9V⎓3A / 15V⎓3A / 20V⎓5A(最大100W)、C3・C4 は 5V⎓3A / 9V⎓3A / 15V⎓3A / 20V⎓2.25A(最大45W)、A1・A2 は 5V⎓2.4A(12W)。2〜6ポートの合計は最大150W。
+  電力配分の図は、同じポートの組み合わせでも、つなぐ機器(ノートPC・Samsung のスマホ・それ以外のスマホ・小型デバイス)で数字が変わる。取説の図の見出しのまま sharing に写した。図の中には、見出しが「5ポート使用時」でも A1・A2 の両方が点いている物がある(数字は12W shared のまま)。
+  取説のよくある質問: ノートPC 2台は C1 と C2 につなぐと、それぞれ最大75W。100W でノートPC を充電するには C1 か C2 に。USB-C の優先順位は C1・C2(100W)> C3・C4(45W)。
+  100W は「C1 か C2 の1ポート利用時に、USB-C - MagSafe 3 ケーブルで MacBook Pro (16インチ, 2021) につないだ場合のみ」と注意書きがある(製品ページ・取説)。
+  重さは 約290g(ケーブルを含まない)/ 約380g(ケーブルを含む)。動作温度 0℃〜25℃(取説)。PowerIQ 4.0(製品ページ)。PD・PPS・GaN の記載は製品ページ・取説に無いので書いていない。内蔵バッテリーは無く、ワイヤレス充電にも対応しない(製品ページの注意)。
+  名前は製品ページの見出しが「(6-in-1, 150W)」、取説の題が「(6-in-1, 150W, Compact)」、楽天・Yahoo! の Anker 公式店は「(6-in-1, 150W, Slim)」。
+  製品ページの比べ表では、同じ6ポートの Anker Prime Charger (200W) が約112 × 76 × 35mm・約567g。
+  Anker の製品回収情報のページに A1A05 は無い(2026-12-14)。
+  楽天は Anker 公式店ほか、Yahoo! は Anker 公式ストア ヤフー店(11,990円)、Amazon は Anker の出品 11,990円(ゴリミー 2026-12-10 の記事の Amazon 欄。Amazon は Claude からは開けない)。
+pitch:
+  lead: "USB-C 4つと USB-A 2つ、合わせて6台を同時に充電できる卓上の充電器です。合計は最大150Wで、厚さは約22mm。鞄のサイドポケットにも入る薄さだとメーカーは書いています。"
+  points:
+    - "C1・C2 は1ポートなら最大100W。ノートPC 2台なら C1 と C2 で 75W ずつ(取説)"
+    - "取説には2〜6ポートのつなぎ方ごとの配り方の図が31枚。スマホが Samsung かどうかでも数字が変わる"
+    - "電源コードは約1.5mで、プラグは折りたためて45度に傾いている。隣のコンセントをふさぎにくい"
