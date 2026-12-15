@@ -1,0 +1,54 @@
+id: sanwa-500-usb112
+maker: サンワサプライ
+model: 500-USB112
+name: "USBケーブル USB Type-C マグネット固定 PD60W 1m(金属プレート2枚付属・メッシュケーブル)"
+category: cable
+released: "2026-12"   # 2026-12-01 サンワダイレクトで発売(PR TIMES)。WEB限定商品
+image: "https://direct.sanwa.co.jp/images/goods/500-USB112_FT15DX.JPG"   # ケーブルと付属の金属プレート2枚
+images:   # 製品ページの写真の列。1枚目は image。色はブラックだけ。文字入りの説明画像は入れない
+  - {src: "https://direct.sanwa.co.jp/images/goods/500-USB112_FT1DX.JPG", alt: "デスクの脚に吸着させたコネクター"}
+  - {src: "https://direct.sanwa.co.jp/images/goods/500-USB112_FT14DX.JPG", alt: "両端のコネクター(左がマグネット内蔵)"}
+  - {src: "https://direct.sanwa.co.jp/images/goods/500-USB112_FT8DX.JPG", alt: "机に貼った金属プレートに固定"}
+  - {src: "https://direct.sanwa.co.jp/images/goods/500-USB112_FT6DX.JPG", alt: "モニター台の脚に3本並べて固定"}
+  - {src: "https://direct.sanwa.co.jp/images/goods/500-USB112_FT9DX.JPG", alt: "木のサイドテーブルに固定"}
+image_credit: "サンワダイレクト(サンワサプライ直営)"
+official_url: "https://direct.sanwa.co.jp/ItemPage/500-USB112"
+checked: 2026-12-16
+
+pse:
+  status: unconfirmed
+  how: "USB ケーブル。サンワダイレクトの商品ページ・プレスリリースに PSE の記載なし"
+  date: 2026-12-16
+
+cable:
+  ends: "USB2.0 Type-C コネクタ オス - USB2.0 Type-C コネクタ オス"
+  max_w: 60
+  power: "USB Power Delivery・最大60W(20V/3A)"
+  data: "USB2.0・最大480Mbps"
+  video: false
+  length: "約1m・ケーブル径 約3.5mm"
+  jacket: "TPE＋メッシュ。片側のコネクタにマグネットを内蔵(公式の書き方)"
+weight_g: 27.1
+colors: [ブラック]
+warranty: "初期不良のみ"
+sources:   # 製品ページの「読んだ資料」に、公式の商品ページのあとに並べる
+  - {name: "サンワサプライ プレスリリース(PR TIMES・2026-12-01)", url: "https://prtimes.jp/main/html/rd/p/000006225.000011495.html"}
+seller_jp: "サンワサプライ株式会社(岡山県岡山市)"
+recall_checked: 2026-12-16
+recall: none
+
+stores: [rakuten, amazon, yahoo]   # プレスリリースに載ったサンワダイレクトの各店: 楽天 sanwadirect/500-usb112・Yahoo! sanwadirect/500-usb112・Amazon B0HSTHVWV1
+q: "500-USB112"
+price: "1,280円(税込・サンワダイレクト直販価格。希望小売価格はオープン価格)"
+note: |
+  サンワダイレクトの WEB 限定商品。マグネットは片側のコネクタだけに内蔵(公式の説明画像の注記)。両面テープ付きの金属プレートが2枚付属し、大きさは約1.7×3cm と約1×2cm(公式の説明画像)。
+  DisplayPort Alternate Mode に対応していないため映像出力はできない(公式)。取扱説明書は「なし」(仕様欄)。e-Marker・USB-IF 認証・マグネットの吸着力は公式に書かれていない。
+  プレスリリースの販売価格は 1,164円(税抜)。楽天・Yahoo! では同じ物が esupply の EZ5-USB112 としても売られている(サンワの別の直営店の型番)。
+  リコールは消費者庁リコール情報サイトで「サンワサプライ」を検索し、このケーブルに当たる物はなし(2026-12-16)。NITE は未確認。
+  出典: 商品ページ https://direct.sanwa.co.jp/ItemPage/500-USB112 ・ プレスリリース https://prtimes.jp/main/html/rd/p/000006225.000011495.html (いずれも 2026-12-16 取得)
+pitch:
+  lead: "片側の USB-C コネクタにマグネットを内蔵したケーブルです。充電が終わったらデスクの脚やモニター台の金属面にコネクタを吸着させておけるので、ケーブルが床に落ちません。"
+  points:
+    - "両面テープ付きの金属プレート2枚(約1.7×3cm・約1×2cm)が付き、木の机やベッドサイドにも定位置を作れる"
+    - "USB PD で最大60W(20V/3A)。スマホからノートPCまで充電できる"
+    - "長さ約1m・ケーブル径約3.5mm・重さ約27.1g のメッシュケーブル。直販 1,280円(税込)"
