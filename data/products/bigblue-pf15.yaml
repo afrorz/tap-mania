@@ -1,0 +1,71 @@
+id: bigblue-pf15
+maker: BigBlue
+model: PF15
+name: "BigBlue 全固体モバイルバッテリー15000"
+category: battery
+image: "https://www.ibigblue.co.jp/cdn/shop/files/1_b58739b1-009a-4ed4-ad91-b0b5338e3ce9.jpg"   # グレー/パープル(表と裏)。白っぽい色を先に(2026-11-23 本人「黒ばっかり」)
+images:   # 製品ページの写真の列。1枚目は image
+  - {src: "https://www.ibigblue.co.jp/cdn/shop/files/1_e3938c03-6166-4c64-840d-b36a08cb7a38.jpg", alt: "ブラック/ブラック(表と裏)", color: "ブラック/ブラック"}
+  - {src: "https://www.ibigblue.co.jp/cdn/shop/files/6-1.jpg", alt: "大きさ。厚さ1.1cm・13.2×17.5cm・約385g"}
+  - {src: "https://www.ibigblue.co.jp/cdn/shop/files/8_4e2e9648-edbe-4c9b-b49d-59223b2a2006.jpg", alt: "横から見た薄さ"}
+  - {src: "https://www.ibigblue.co.jp/cdn/shop/files/5_bdc7181f-d266-4088-81ed-45d724575fd7.jpg", alt: "机でノートPCに給電"}
+  - {src: "https://www.ibigblue.co.jp/cdn/shop/files/4_986aed3e-9a3d-4fa8-932c-2d55227c06a2.jpg", alt: "ノートPCと重ねて持ち歩く"}
+  - {src: "https://www.ibigblue.co.jp/cdn/shop/files/3_65e3eb15-de03-4140-97c3-c5c52db26f87.jpg", alt: "バッグに入れる"}
+  - {src: "https://www.ibigblue.co.jp/cdn/shop/files/10801080.jpg", alt: "付属の USB-C ケーブル(約90cm)"}
+image_credit: "Bigblue Tech 公式ストア"
+official_url: "https://www.ibigblue.co.jp/products/all-solid-state-power-bank-15000-bb"
+manual_url: ""
+checked: 2026-12-18
+released: "2026-12"   # BCN+R 2026-12-12「12月から一般発売」。先に Makuake で先行販売
+
+pse:
+  status: unconfirmed
+  mark: round
+  how: "公式の製品ページと仕様欄に PSE の記載なし。取説は未公開。楽天の山善の店(くらしのeショップ)の商品ページには「PSE(丸形)・届出事業者名 Bigblue Tech株式会社」とあるが、店の記載なので確認済にしない"
+  date: 2026-12-18
+
+battery:
+  mah: 15000
+  wh: 54
+  cell: "リチウムイオン全固体電池(公式の書き方)"
+  input_w: 45
+  passthrough: true
+  safety: "過充電保護、過放電保護、短絡保護、充放電温度保護(公式の仕様欄の書き方)"
+size: "約132×175×11.2mm"
+weight_g: 385
+usb:
+  ports:
+    - {name: USB-C1, type: C, max_w: 65}   # 入力兼用(PD45W)
+    - {name: USB-C2, type: C, max_w: 65}   # 入力兼用(PD45W)
+    - {name: USB-A, type: A, max_w: 22.5}
+  total_w: 65
+  sharing:
+    - {use: "2ポート以上を同時に使う", out: "合計最大15W"}
+  sharing_source: "公式の製品ページ「※複数ポートの同時接続時は、合計最大15Wの出力となります」「ノートPCへ65Wで給電できるのは、USB-Cポートを単独で使用している場合のみ」。ポートごとの配り方は書かれていない"
+  pd: true
+colors: [ブラック/ブラック, グレー/パープル]
+warranty: "24ヶ月"
+seller_jp: "Bigblue Tech株式会社(公式ストアに日本人サポート・日本の倉庫から発送の記載)"
+recall_checked: 2026-12-18
+recall: none
+
+stores: [rakuten, yahoo]   # 楽天・Yahoo! は山善「くらしのeショップ」(楽天 e-kurashi/xahtf、Yahoo! e-kurashi/op-xahtf)。Amazon は Chrome から開けず確かめられなかった
+q: "全固体 PF15"
+price: "12,980円(税込・Bigblue Tech 公式ストア)"
+note: |
+  公式の仕様欄(2026-12-18): 電池種別 リチウムイオン全固体電池、15000mAh(54Wh/3.6V)、サイクル寿命 1000回以上、パススルー対応、低電流モード対応、電池残量表示 デジタル表示(%)。
+  出力: USB-A QC22.5W(5V⎓3A・9V⎓2A・12V⎓1.5A・10V⎓2.25A)、USB-C1・C2 とも PD65W(5V⎓3A・9V⎓3A・12V⎓3A・15V⎓3A・20V⎓3.25A)。入力: USB-C1・C2 とも PD45W(…20V⎓2.25A)。
+  ケース素材 アルミニウム＋PC＋ABS、重さ 約385g、大きさ 約13.2×17.5×1.12cm。動作温度 -20〜60℃、充電温度 0〜50℃、保管温度 0〜45℃。自己放電率 1%未満/月(長期保管は6か月に1回の充電を推奨)。付属は USB-C to USB-C ケーブル(約90cm、PD65W 対応)。
+  パススルーは「充電しながらタブレットやスマートフォンや他の機器(電圧5Vの機器)への給電が可能」と公式に書かれている。ノートPCへ給電中は他の機器を充電できない。
+  画面は残量のほか、充電完了までの予測時間・あとどれくらい使えるかを出す(公式の本文)。
+  充電できる回数の目安(公式画像): スマホ約3.0回・タブレット約1.3回・ノートPC約1.0回・Switch約2.5回。
+  同じシリーズに PF8・PF10・PF20 がある(2026-03-06 発売、公式の訂正のお知らせ)。PF20 は PD20W。製品ページの「取扱説明書」のリンクは PF20 の取説(2026-12-18 に開いて確認)で、PF15 の取説は取説のページにも無い。
+  公式ページの安全の記載(「業界初の全固体電池採用」「安全性の頂点」「発火リスクを極限まで低減」、BCN+R の記事にある第三者機関の X 線 CT 検査)は、自社の言い方・安全の話なので記事と pitch に入れていない。
+  リコール: 消費者庁リコール情報サイトで「Bigblue」を検索すると、Bigblue Tech の「Xtorm モバイルバッテリー」(2025-07-08 掲載)が出るが、別の製品で型番も違う。PF15 は該当なし(2026-12-18)。NITE は未確認。
+  売り場: 楽天・Yahoo! とも「全固体 PF15」で一番上にこの製品(2026-12-18)。
+pitch:
+  lead: "電解質まで固体にした「全固体電池」を、厚さ1.12cm の板の形に収めた15000mAh のモバイルバッテリーです。USB-C は2つとも最大65W で、表の小さな画面に残量と、充電が終わるまでの予測時間が出ます。"
+  points:
+    - "大きさは約13.2×17.5×1.12cm・約385g。公式はノートPCと重ねて持ち歩く使い方を見せている"
+    - "USB-C×2(各最大65W)と USB-A(最大22.5W)で3台を同時に充電できる。同時のときは合計最大15W"
+    - "動作温度は -20〜60℃、自己放電は月1%未満(公式の値)"
