@@ -836,6 +836,13 @@ def product_ld(p: dict) -> dict:
     return d
 
 
+def ld_prod_ref(p: dict) -> dict:
+    """記事の構造化データから製品ページを指す小さな Product(2026-12-19 本人「足す」= AI 検索で記事と製品の数字をつなぐ)"""
+    nm = p.get("name") or p["model"]
+    return {"@type": "Product", "name": nm if nm.startswith(p["maker"]) else f'{p["maker"]} {nm}',
+            "model": p["model"], "brand": {"@type": "Brand", "name": p["maker"]}, "url": SITE["base_url"] + p["url"]}
+
+
 def build_product(p: dict, products: list[dict], arts: list[dict]) -> str:
     """製品ページ(2026-11-24 本人 OK = mock/v9。「スライダーの先と新製品の先でデザインが違う」→ 記事 v7 と同じ1列の形に)。
     記事との違い: 本文の代わりに「特徴」(pitch の見どころ3つ)。PSE・リコールは「確かめたこと」に3行で"""
@@ -1184,7 +1191,11 @@ def build_article(a: dict, products: dict[str, dict]) -> str:
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": str(a["date"]),
            "dateModified": str(a.get("updated") or a["date"]),
            "author": {"@type": "Organization", "name": SITE["title"]},
-           "publisher": {"@type": "Organization", "name": SITE["author"]}}]
+           "publisher": {"@type": "Organization", "name": SITE["author"]},
+           "description": a["summary"], "mainEntityOfPage": SITE["base_url"] + a["url"]}]
+    refs = [ld_prod_ref(products[i]) for i in a.get("products") or [] if i in products]
+    if refs:
+        ld[0]["mentions"] = refs
     return page(title=a["title"], desc=a["summary"], path=a["url"], body=body, current="q", pr=has_buy_, ld=ld)
 
 
@@ -1471,7 +1482,8 @@ def build_post(a: dict) -> str:
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "datePublished": str(a["date"]),
            "dateModified": str(a.get("updated") or a["date"]), "image": [x["src"] for x in im],
            "author": {"@type": "Organization", "name": SITE["title"]},
-           "publisher": {"@type": "Organization", "name": SITE["author"]}}]
+           "publisher": {"@type": "Organization", "name": SITE["author"]},
+           "description": a["summary"], "mainEntityOfPage": SITE["base_url"] + a["url"], "about": ld_prod_ref(p)}]
     return page(title=a["title"], desc=a["summary"], path=a["url"], body=body, current="posts",
                 image=im[0]["src"] if im else "", ld=ld)
 
@@ -1614,7 +1626,9 @@ def build_feature(f: dict) -> str:
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": f["title"], "datePublished": str(f["date"]),
            "dateModified": str(f.get("updated") or f["date"]), "image": imgs[:4],
            "author": {"@type": "Organization", "name": SITE["title"]},
-           "publisher": {"@type": "Organization", "name": SITE["author"]}}]
+           "publisher": {"@type": "Organization", "name": SITE["author"]},
+           "description": f["summary"], "mainEntityOfPage": SITE["base_url"] + f["url"],
+           "mentions": [ld_prod_ref(it["p"]) for it in f["items"]]}]
     return page(title=f["title"], desc=f["summary"], path=f["url"], body=body, current="features",
                 image=imgs[0] if imgs else "", pr=any(has_buy(it["p"]) for it in f["items"]), ld=ld)
 
