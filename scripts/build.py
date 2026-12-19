@@ -807,8 +807,15 @@ def product_ld(p: dict) -> dict:
     add("大きさ", p.get("size")); add("重さ", p.get("weight_g"), "g"); add("保証", p.get("warranty"))
     nm = p.get("name") or p["model"]
     d = {"@context": "https://schema.org", "@type": "Product", "name": nm if nm.startswith(p["maker"]) else f'{p["maker"]} {nm}', "model": p["model"],
-         "brand": {"@type": "Brand", "name": p["maker"]}, "category": CAT[p["category"]]["name"],
+         "brand": {"@type": "Brand", "name": p["maker"]},
          "url": SITE["base_url"] + p["url"]}
+    # 2026-12-19 Search Console「description が無い」「category の値が無効」(重大ではない問題)。
+    # description は製品ページの「特徴」(pitch の lead と見どころ)。category は Google の分類に合わないので出さない
+    pt = p.get("pitch") or {}
+    desc = " ".join([pt.get("lead") or ""] + [x if str(x).endswith("。") else f"{x}。" for x in (pt.get("points") or [])]).strip()
+    if not desc:
+        desc = (p.get("zukan") or {}).get("hook") or f'{d["name"]}({CAT[p["category"]]["name"]})の仕様と取扱説明書の数字。'
+    d["description"] = re.sub(r"<[^>]+>", "", desc)
     if p.get("image"):
         d["image"] = [p["image"]] + [x["src"] for x in (p.get("images") or [])][:3]
     if p.get("official_url"):
