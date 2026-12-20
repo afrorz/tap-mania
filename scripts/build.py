@@ -1674,6 +1674,8 @@ def pick_slides(products: list[dict]) -> str:
         kind = f'新製品 · {d.month}/{d.day}' if hasattr(d, "month") else CAT[p["category"]]["name"]
         href = a["url"] if a else p["url"]
         im = post_images(a)[0]["src"] if a and post_images(a) else p.get("image")
+        if x.get("image"):  # 仕掛けが見える写真に差し替える(2026-12-21 MANTAN はバーが伸びた写真)。製品データの写真の中から選ぶ
+            im = x["image"]
         face = "".join(f'<span class="pf-i pf-{k}"><i aria-hidden="true"></i><small>{FACE_LABEL.get(k, k)}</small></span>'
                        for k in x.get("face") or [])
         items.append(
