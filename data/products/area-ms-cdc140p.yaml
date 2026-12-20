@@ -1,0 +1,55 @@
+id: area-ms-cdc140p
+maker: エアリア
+model: MS-CDC140P
+name: "MANTAN DETACHABLE PRO(マンタンディタッチャブルプロ)満充電で物理的に外れる充電アダプタ"
+category: cable
+released: "2026-12"   # 2026-12-09 発売(エアリアのリリース 2026-11-25、エルミタージュ秋葉原の掲載)。公式の製品ページに発売日の記載なし
+image: "https://www.area-powers.jp/product/others2/4580897157040/3.jpg"   # ホワイト(先行販売モデル)
+images:   # 公式の製品写真。文字入りの説明画像は入れない
+  - {src: "https://www.area-powers.jp/product/others2/4580897157040/4.jpg", alt: "コネクタの左右からバーが伸びたところ(下)"}
+  - {src: "https://www.area-powers.jp/product/others2/4580897157040/5.jpg", alt: "正面・側面・両端のコネクタ"}
+  - {src: "https://www.area-powers.jp/product/others2/4580897157040/2.jpg", alt: "ガンメタ", color: ガンメタ}
+  - {src: "https://www.area-powers.jp/product/others2/4580897157040/1.jpg", alt: "ブラック", color: ブラック}
+image_credit: "エアリア 公式サイト"
+official_url: "https://www.area-powers.jp/product/others2/4580897157040/"
+manual_url: "https://www.area-powers.jp/product/others2/4580897157040/manual.pdf"
+checked: 2026-12-21
+
+pse:
+  status: unconfirmed
+  how: "USB-C の中継アダプタ(電池なし)。公式の製品ページ・取扱説明書に PSE の記載なし"
+  date: 2026-12-21
+
+cable:
+  ends: "USB Type-C(入力/出力)。充電する機器側・充電器側のどちらにも挿せる"
+  max_w: 140
+  power: "5V〜28V・最大5A(最大140W)"
+  length: "約45×68×22mm(本体のみ・ケーブルは付属しない)"
+  jacket: "PC(難燃性)。押し出す棒(プッシュロッド)は本体より少しやわらかい PE"
+  display: "電圧(V)・電流(A)・電力(W)をリアルタイム表示"
+weight_g: 25
+colors: [ガンメタ, ホワイト, ブラック]
+warranty: "購入日から6か月"
+sources:
+  - {name: "エアリア MANTAN DETACHABLE PRO 取扱説明書(PDF)", url: "https://www.area-powers.jp/product/others2/4580897157040/manual.pdf"}
+  - {name: "エアリアのリリース(エルミタージュ秋葉原・2026-11-25)", url: "https://www.gdm.or.jp/pressrelease/2026/1125/661922"}
+seller_jp: "株式会社エアリア(東京都世田谷区)"
+recall_checked: 2026-12-21
+recall: none
+
+stores: [rakuten, yahoo]   # 楽天・Yahoo! で MS-CDC140P-GM を確認(2026-12-21)。Amazon は確かめられず外した
+q: "MANTAN DETACHABLE PRO"
+price: "2,700円前後(税込・市場想定売価。エアリアのリリース)"
+note: |
+  型番は色ごとに MS-CDC140P-GM(ガンメタ・一般販売)・MS-CDC140P-WH(ホワイト・ヨドバシカメラ・ロフト・エアリアダイレクトの先行販売)・MS-CDC140P-BK(ブラック・ジャストMYショップの先行販売)。
+  満充電の判定はアプリを使わず流れる電流の量で行う。取説の例は「90%以上になり著しく電流が少なくなった場合」「一般的に電流が止まる、または 1mA 程度の低い電流が続く場合」。モードは2つで、青 LED は画面付きの機器(スマホ・タブレット・PC)、緑 LED は画面の無い機器(モバイルバッテリー・イヤホンのケースなど)向け。
+  取説の注意: 接続前に残量が95%以上だと機能しないことがある。満充電でも電流を求め続ける機器では外れないことがある。高い位置のコンセントの充電器側に付けると外れたとき落ちるので使わない。外すときは画面の表示が消える(公式の注記)。
+  2026年7月発売の MANTAN DETACHABLE(MS-CDC140)の上位モデル。画面と、ネジの回転を使った押し出しの仕組みが新しい(エアリアのリリース)。
+  リコールは消費者庁リコール情報サイトで「エアリア」を検索し、この製品に当たる物はなし(2026-12-21)。NITE は未確認。
+  出典: 製品ページ https://www.area-powers.jp/product/others2/4580897157040/ ・ 取扱説明書 https://www.area-powers.jp/product/others2/4580897157040/manual.pdf (いずれも 2026-12-21 取得)
+pitch:
+  lead: "充電する機器と充電器のあいだに挟む、USB-C の小さなアダプタです。ほぼ満充電になると、コネクタの左右からバーが伸びて本体ごと機器から押し出し、物理的につながりを切ります。"
+  points:
+    - "画面に電圧(V)・電流(A)・電力(W)をリアルタイム表示。5V〜28V・最大140W まで通す"
+    - "押し出しはネジの回転を使った新しい仕組みで、モーター音とともにゆっくり押し出す(公式)"
+    - "約45×68×22mm・約25g。ガンメタ・ホワイト・ブラックの3色で、市場想定売価は税込2,700円前後"
