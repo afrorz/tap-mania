@@ -1,0 +1,62 @@
+id: anker-laptop-charger-pro
+maker: Anker
+model: Laptop Charger Pro
+name: "Anker Laptop Charger Pro"
+category: charger
+released: "2026-12"   # 2026-12-25 発売(アンカー・ジャパンのお知らせ 2026-12-18)
+image: "https://www.ankerjapan.com/cdn/shop/files/b120f-color-silver3.webp?width=1200"   # シルバー(白に近い色)
+images:   # 特設ページの写真。宣伝の図・効果の図は入れない
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/b120f-color-darkgray3.webp?width=1200", alt: "ダークグレー", color: "ダークグレー"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/b120f-v3-app-duo.webp?width=1200", alt: "パソコンに入れるアプリの画面"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/b120f-v3-wall-dog.webp?width=1200", alt: "好きな写真を本体の画面に出したところ"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/b120f-v3-src-display-cards-bg.webp?width=1200", alt: "画面の表示いろいろ"}
+  - {src: "https://www.ankerjapan.com/cdn/shop/files/b120f-bento-fast.webp?width=1200", alt: "ノートPCにつないだところ"}
+image_credit: "Anker 公式サイト"
+official_url: "https://www.ankerjapan.com/pages/anker-laptopchargerpro"
+checked: 2026-12-23
+
+pse:
+  status: unconfirmed
+  mark: diamond
+  how: "特設ページ・アンカー・ジャパンのお知らせに PSE の記載なし。日本語の取扱説明書は 2026-12-23 時点で公開されていない"
+  date: 2026-12-23
+
+input: "100-240V~, 2.3A, 50/60Hz"
+size: "約62 × 55 × 34mm(プラグ部を除く)"
+weight_g: 190
+foldable_plug: true
+cable_note: "USB-C & USB-C ケーブル(1.5m)が付属"
+usb:
+  ports:
+    - {name: C, type: C, max_w: 100}
+  total_w: 100
+  pd: true
+  pps: true
+colors: [シルバー, ダークグレー]
+seller_jp: "アンカー・ジャパン株式会社"
+sources:
+  - {name: "アンカー・ジャパンのお知らせ(2026-12-18)", url: "https://corp.ankerjapan.com/news/664"}
+  - {name: "Anker 米国公式ストア A120F", url: "https://www.anker.com/products/a120f-100w-usb-c-gan-charger-battery-care"}
+recall_checked: 2026-12-23
+recall: none
+
+stores: []   # 発売は 2026-12-25。12/23 時点で楽天・Yahoo! に並んでいない。公式は Amazon・楽天市場でも発売と告知 → 並んだら足す
+q: "Anker Laptop Charger Pro"
+price: "8,990円(税込・アンカー・ジャパンの発表)"
+note: |
+  米国公式の型番は A120F。日本の型番は公式にまだ書かれていない。
+  出力: 5V⎓3A / 9V⎓3A / 15V⎓3A / 20V⎓5A(最大100W)。PD 3.1・PPS は米国の公式サポート(service.anker.com の A120F の説明)から。日本の発表には規格名の記載なし。
+  Windows のノートPCで充電の上限を設定できるかは公式どうしで食い違う(日本の特設ページは ASUS・Dell・HP・Lenovo・Microsoft の一部の機種を対応表に載せ、米国公式のよくある質問は「2021年以降の MacBook だけ」と書く)。
+  リコールは消費者庁リコール情報サイトで「Laptop Charger」を検索して該当なし。Anker の製品回収情報のページにも記載なし(2026-12-23)。NITE は未確認。
+  重さと大きさ: 日本は約190g・約62×55×34mm、米国は193g・62×34×55mm(並べ方の違いと四捨五入)。
+  「約1.4倍」「最大40%」は MacBook Pro (14インチ, M5, 2025) で上限80%と通常充電を比べ、最大容量が80%に落ちるまでの充電サイクル数(Anker 調べ)。米国公式は電池セル単体の社内試験の結果で、実際のノートPCでは大きく変わることがあると注記。
+  保護充電モード(米国の呼び名は Care Mode)は、65W を超える電力が要るノートPCでは選べない(米国公式のよくある質問)。
+  アプリ Anker Charging Manager は USB-C ケーブルで直接つないだときだけ。ハブ経由や Apple の MagSafe ケーブルでは充電だけできる(米国公式サポート)。
+  日本の保証期間は特設ページ・お知らせに製品ごとの記載なし。
+  出典: 上の official_url と sources(いずれも 2026-12-23 取得)
+pitch:
+  lead: "ノートPCの充電を80%で止められる、1ポート100WのUSB-C充電器です。パソコンに入れる専用アプリとつながり、本体の画面には出力・温度・充電の進み具合と、つないだノートPCの機種名が出ます。"
+  points:
+    - "20V⎓5A で最大100W。MacBook Pro を30分で約50%まで充電できる(Anker 調べ)"
+    - "急速充電モードと保護充電モードの2つ。保護充電は電池の残量に合わせて出力を3段階に変える"
+    - "約62×55×34mm・約190gでプラグは折りたたみ式。画面の壁紙は好きな写真に替えられる"
