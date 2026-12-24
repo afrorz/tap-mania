@@ -5,6 +5,14 @@
 # face: ポートの顔(ac・c・a・cable・wl)。cover: true で写真を枠いっぱいに。bg: 写真の台の色。image: 横スライドだけ写真を差し替える(製品データの写真から)
 # 2026-11-21 本人「モックにあったかっこいい充電器とかタップを入れて」→ SHARGE・モンタップ・しろちゃんを先頭に
 # 2026-11-23 本人「デザイン的に変わった物を」「スライダーは最大6個」→ 上の6つが表に出る。7つ目からは控え(並べ替えで入れ替える)
+- id: elecom-de-nepsm90nbe
+  hook: "ロールバーで囲んだ筒、<br>ふたの中に画面。"
+  fact: "93Wh・USB-C 1つで最大65W"
+  face: [c, c, c, a, a]
+  bg: "#E4E6EA"
+  image: "https://www.elecom.co.jp/photo/p49/DE-NEPSM90NBE_49.jpg"
+  cover: true
+  new: 2026-12-25
 - id: area-ms-cdc140p
   hook: "満充電になると、<br>自分から抜ける。"
   fact: "USB-C・最大140W・電圧と電流を表示"

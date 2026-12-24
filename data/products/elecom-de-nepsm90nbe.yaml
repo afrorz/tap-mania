@@ -1,0 +1,84 @@
+id: elecom-de-nepsm90nbe
+maker: エレコム
+model: DE-NEPSM90NBE
+name: "NESTOUT BATTERY シリーズB B-N90(93Wh・25,700mAh)"
+category: battery
+released: "2026-12"   # 公式の発表(2026-12-23)は「12月下旬より順次」。12/25 の製品ページは「近日発売」
+image: "https://www.elecom.co.jp/photo/p01/DE-NEPSM90NBE_01.jpg"   # サンドベージュ。プログラムからは 403、ブラウザでは開ける
+images:   # 製品ページの写真の列。1枚目は image。文字の宣伝画像と回路の図は入れない
+  - {src: "https://www.elecom.co.jp/photo/p49/DE-NEPSM90NBE_49.jpg", alt: "防水ふたを開けたところ。画面とポートが並ぶ"}
+  - {src: "https://www.elecom.co.jp/photo/p54/DE-NEPSM90NBE_54.jpg", alt: "ふたの中。画面・USB-C×3・USB-A×2・ソーラー用の入力"}
+  - {src: "https://www.elecom.co.jp/photo/p55/DE-NEPSM90NBE_55.jpg", alt: "画面。残量・電池の温度・充電サイクル・入出力のW数"}
+  - {src: "https://www.elecom.co.jp/photo/p39/DE-NEPSM90NBE_39.jpg", alt: "横に寝かせて、ロールバーで立たせたところ"}
+  - {src: "https://www.elecom.co.jp/photo/p50/DE-NEPSM90NBE_50.jpg", alt: "ふたを閉じたまま、付属のケーブルを挿すところ"}
+  - {src: "https://www.elecom.co.jp/news/new/20261223-06/img/img15.jpg", alt: "屋外で使う場面(B-N90)"}
+  - {src: "https://www.elecom.co.jp/news/new/20261223-06/img/img02.jpg", alt: "左から B-N90・B-N180・B-N270"}
+  - {src: "https://www.elecom.co.jp/photo/p01/DE-NEPSM90NBK_01.jpg", alt: "ブラック(DE-NEPSM90NBK)", color: "ブラック"}
+image_credit: "エレコム 公式サイト"
+official_url: "https://www.elecom.co.jp/products/DE-NEPSM90NBE.html"
+manual_url: "https://www.elecom.co.jp/support/manual/outdoor_nestout-gear/de-nepsm90n/de-nepsm90n_v01.pdf"
+checked: 2026-12-25
+
+pse:
+  status: unconfirmed
+  mark: round
+  how: "製品ページの仕様欄に「○PSE 特定以外の電気用品」、本文に「電気用品安全法(PSE)の技術基準に適合」の文字がある。公式画像 34・35・41 に本体の表示が写っているが、600px で文字は読めず、届出事業者名を確かめられない。取扱説明書の仕様のページ(p.14〜15)にも記載なし"
+  date: 2026-12-25
+
+battery:
+  mah: 25700
+  wh: 93.29
+  cell: "三元系リチウムイオン電池(3.63V×5)"
+  input_w: 65
+  recharge_time: "約2時間15分(65W以上のAC充電器で USB-C1 から)"
+  passthrough: true
+  safety: "過充電・過放電・過電流防止機能、短絡保護機能、温度検知機能(公式の書き方)"
+size: "幅約112×奥行約146×高さ約124mm(ハンドル含む)"
+weight_g: 975
+usb:
+  ports:
+    - {name: C1, type: C, max_w: 65}   # 入力兼用(PD 65W)
+    - {name: C2, type: C, max_w: 30}
+    - {name: C3, type: C, max_w: 30}
+    - {name: A1, type: A, max_w: 18}
+    - {name: A2, type: A, max_w: 18}
+  total_w: 95
+  sharing:
+    - {use: "C1+(C2かC3)", out: "合計最大95W"}
+    - {use: "C1+(A1かA2)", out: "合計最大83W"}
+    - {use: "C2+C3", out: "合計20W(5V/4A)"}
+    - {use: "A1+A2", out: "合計20W(5V/4A)"}
+    - {use: "C2+C3+A1+A2", out: "合計20W(5V/4A)"}
+    - {use: "C1+(ほかのどれか3つ)", out: "合計最大85W"}
+    - {use: "5つ全部", out: "合計最大85W"}
+  sharing_source: "取扱説明書 p.14 の出力仕様と、製品ページの仕様欄「USB定格出力電力(1)〜(4)」"
+  pd: true
+colors: [サンドベージュ, ブラック]
+warranty: "1年間"
+seller_jp: "エレコム株式会社"
+recall_checked: 2026-12-25
+recall: none
+
+stores: []   # 12/25 の時点で、楽天は無し。Yahoo! の公式店は商品ページはあるが在庫なしで、検索にも出ない。Amazon は公式ページにリンクがあるが Chrome から開けず確かめられなかった → 売り出されたら足す
+q: "DE-NEPSM90NBE"
+price: "19,800円(税込・エレコムダイレクトショップ Yahoo!店の表示。メーカーはオープン価格)"
+note: |
+  全部のポートを使ったときの合計は、発表文の本文が95W、発表文の表・製品ページの仕様欄・取扱説明書が85Wで食い違う。
+  LEDライトの明るさは、発表文が最大約200lm、製品ページの仕様欄が最大約150lm(積分球で測った全光束)・最大約200lm(理論値)で食い違う。
+  出力: C1 は 5V/3A・9V/3A・12V/3A・15V/3A・20V/3.25A、C2・C3 は 5V/3A・9V/3A・12V/2.5A・15V/2A・20V/1.5A、A1・A2 は 5V/3A・9V/2A・12V/1.5A(取説 p.14)。
+  入力: DC 入力ポート(外径5.5mm×内径2.1mm)は 5〜20V・最大3A・60W でソーラー用、MPPT 回路つき。C1 は PD 65W。合計最大65W で DC ポートが優先。DC ケーブルは3m未満の物を使う(取説 p.9・14)。
+  DC ポートから充電しているあいだは、C1 からの給電も C1 からの充電もできない(取説 p.9)。
+  画面は防水ふたの中。詳細モードで残量・温度・充電サイクル・入力W・合計出力W・残り時間、シンプルモードで残量・入出力W・残り時間。操作が無いと約40秒で消える(取説 p.7)。
+  LED は5灯・3,000K・Ra80以上。4秒以上の長押しで点灯、短押しで弱と強、2回短押しで SOS(点滅)(取説 p.12)。
+  防塵・防水: ふたを閉じて IP67相当(水深1mで30分、エレコムの試験条件)、C1 か DC に防水リブ付きの線を挿した状態で IP44相当。
+  使える温度: 給電時 -20〜40℃、充電時 0〜40℃。くり返し使用 約1,000回。長期保管は3〜6か月に1回、80%程度まで充電。
+  機内: 公式は、B-N90 は持ち込み可・預け入れ不可、B-N180(186.58Wh)と B-N270(279.87Wh)は持ち込みも預け入れも不可と書いている。
+  兄弟: B-N180(51,400mAh・約1.63kg)、B-N270(77,100mAh・約2.2kg)。どちらも C1 80W・C2/C3 60W・合計最大140W。
+  リコール: 消費者庁リコール情報サイトで「NESTOUT」と型番「DE-NEPSM90NBE」を検索してどちらも0件(2026-12-25)。NITE は未確認。
+  エレコムのサイトは自動取得をはじく(403)。ブラウザでは開ける。
+pitch:
+  lead: "ロールバーで囲んだ、ランタンのような形の93Whバッテリーです。防水ふたを開けると中に画面と USB ポート5つが並び、USB-C1 は1つで最大65W。側面の LED ライトは弱・強・SOS の3段階です。"
+  points:
+    - "ふたを閉じて IP67相当。ふたを閉じたまま付属のケーブルを挿しても IP44相当で、雨のキャンプでもスマホにつなげる"
+    - "C1 と C2 を同時に使うと合計最大95W。ノートPCとスマホを一緒に充電できる"
+    - "画面に残量・電池の温度・充電サイクル・入出力のW数。DC入力は最大60Wで、ソーラーパネルからも充電できる"
