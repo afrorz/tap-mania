@@ -1574,6 +1574,7 @@ def feature_thumb(it: dict) -> str:
 FEATURE_COLS = {
     "cable": [("ケーブルの形", "kind", False), ("長さ", "length", False), ("ケーブルの最大", "max_w", True)],
     "screen": [("画面の場所", "where", False), ("画面に出るもの", "shows", False)],
+    "odd": [("ふつうと違う所", "what", False), ("長さ", "length", False), ("最大", "max_w", True)],   # 2026-12-25 ふつうじゃないケーブルの特集
 }
 
 

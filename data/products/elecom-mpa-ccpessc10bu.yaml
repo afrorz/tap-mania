@@ -1,0 +1,55 @@
+id: elecom-mpa-ccpessc10bu
+maker: エレコム
+model: MPA-CCPESSC10BU
+name: "USB Type-C - USB Type-Cケーブル(USB2.0認証/240W/なめらか)1.0m パウダーブルー"
+category: cable
+image: "https://www.elecom.co.jp/photo/p01/MPA-CCPESSC10BU_01.jpg"   # パウダーブルー。プログラムからは 403、ブラウザでは開ける
+images:   # 4色を並べる(2026-12-25 本人「見た目がおしゃれってだけでも取り上げる要素になる」)
+  - {src: "https://www.elecom.co.jp/photo/p01/MPA-CCPESSC10PU_01.jpg", alt: "ソフトラベンダー", color: "ソフトラベンダー"}
+  - {src: "https://www.elecom.co.jp/photo/p01/MPA-CCPESSC10WH_01.jpg", alt: "ホワイト", color: "ホワイト"}
+  - {src: "https://www.elecom.co.jp/photo/p01/MPA-CCPESSC10BK_01.jpg", alt: "ブラック", color: "ブラック"}
+  - {src: "https://www.elecom.co.jp/photo/p02/MPA-CCPESSC10BU_02.jpg", alt: "コネクター"}
+image_credit: "エレコム 公式サイト"
+official_url: "https://www.elecom.co.jp/products/MPA-CCPESSC10BU.html"
+checked: 2026-12-25
+released: "2026-08"   # 2026-08-18 のリリースで「8月下旬発売」
+zukan: {why: "デザイン", hook: "240W をくすみ色のシリコンで"}
+
+pse:
+  status: unconfirmed
+  how: "USB ケーブル。公式製品ページ・リリースに PSE の記載なし"
+  date: 2026-12-25
+
+cable:
+  ends: "USB Type-C プラグ - USB Type-C プラグ"
+  max_w: 240
+  power: "USB Power Delivery EPR 対応・最大240W(48V/5A)"
+  data: "Hi-Speed USB(USB2.0)・最大480Mbps(理論値)"
+  video: false
+  emarker: true
+  usbif: true   # 仕様欄「Hi-Speed USB(USB2.0)正規認証品」。特長欄「Certified Hi-Speed USB(USB2.0)の正規認証品」
+  length: "約1m(コネクター含まず)・ケーブル径 約4.2mm"
+  jacket: "やわらかくなめらかなシリコン素材。難燃性の素材、金メッキピン。コネクターに仕様の印字(公式の書き方)"
+colors: [パウダーブルー, ソフトラベンダー, ホワイト, ブラック]
+warranty: "1年間"
+sources:
+  - {name: "エレコム ニュースリリース(2026-08-18)", url: "https://www.elecom.co.jp/news/new/20260818-02/"}
+seller_jp: "エレコム株式会社"
+recall_checked: 2026-12-25
+recall: none
+
+stores: [rakuten, amazon, yahoo]   # 楽天(コジマ・楽天ビック)と Yahoo! で4色とも確認(2026-12-25)。Amazon はエレコムの Amazon 店があるが、型番では確かめていない
+q: "MPA-CCPESSC10"
+price: "2,827円(税込・エレコム公式の標準価格)。楽天では1,980円＋送料(2026-12-25)"
+note: |
+  型番は 1m の色ごとに MPA-CCPESSC10BU(パウダーブルー)・MPA-CCPESSC10PU(ソフトラベンダー)・MPA-CCPESSC10WH(ホワイト)・MPA-CCPESSC10BK(ブラック)。製品データはパウダーブルー1件にまとめた。
+  同じシリコン外皮の MPA-CCW10BK(電力ディスプレイ付き)と太さ約4.2mm・240W・USB2.0 は同じだが、こちらは画面が無く、USB2.0 の正規認証品と書かれている。
+  TDR コンプライアンステストをクリアした、はエレコムの「当社にて測定評価」。重さは仕様欄に無い。
+  消費者庁リコール情報サイトで「MPA-CCPESSC」を引いて0件(2026-12-25)。NITE は未確認。
+  出典: 製品ページ https://www.elecom.co.jp/products/MPA-CCPESSC10BU.html ・ リリース https://www.elecom.co.jp/news/new/20260818-02/ (2026-12-25 取得)
+pitch:
+  lead: "やわらかくなめらかなシリコンの USB-C ケーブルを、パウダーブルー・ソフトラベンダー・ホワイト・ブラックの4色で。くすんだやさしい色でも、中身は最大240W(USB PD EPR)まで通す本気のケーブルです。"
+  points:
+    - "最大240W(48V/5A)。eMarker 搭載で、高出力のノートPC の充電にも使える"
+    - "USB2.0 の正規認証品(Certified Hi-Speed USB)。データは最大480Mbps"
+    - "長さ約1m・太さ約4.2mm。折り癖がつきにくく、束ねても絡みにくい(公式)"
