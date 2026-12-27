@@ -1,0 +1,56 @@
+id: motteru-mot-mgf2cc100
+maker: MOTTERU
+model: MOT-MGF2CC100
+name: "マグネットフラットケーブル PD240W対応 USB-C to USB-C 1m"
+category: cable
+released: "2026-12"   # 2026-12-09 公式オンラインショップと EC モールで販売開始(PR TIMES)
+image: "https://shopping.c.yimg.jp/lib/motteru/mot-mgf2cc100-am_front01.jpg"   # アーモンドミルク(白)。公式サイトの写真は文字入りだけなので、Yahoo! の公式ストア(MOTTERUダイレクト)の写真
+images:   # 製品ページの写真の列。1枚目は image
+  - {src: "https://shopping.c.yimg.jp/lib/motteru/mot-mgf2cc100-bk_front01.jpg", alt: "スモーキーブラック", color: "スモーキーブラック"}
+  - {src: "https://shopping.c.yimg.jp/lib/motteru/mot-mgf2cc100-gy_front01.jpg", alt: "ラテグレージュ", color: "ラテグレージュ"}
+  - {src: "https://motteru.co.jp/wp/wp-content/uploads/2026/12/mot-mgf2cc100_a05.jpg", alt: "巻いたままペグボードに掛けた3色"}
+  - {src: "https://motteru.co.jp/wp/wp-content/uploads/2026/12/mot-mgf2cc100_a06.jpg", alt: "横から見た厚みと、ポーチに入れる荷物"}
+  - {src: "https://motteru.co.jp/wp/wp-content/uploads/2026/12/mot-mgf2cc100_a08.jpg", alt: "ノートPCとスマホを、一部を巻いたままつなぐ"}
+image_credit: "MOTTERU 公式サイト・公式ストア"
+official_url: "https://motteru.co.jp/product/cable/usbc_to_usbc/mot-mgf2cc100/"
+manual_url: "https://motteru.co.jp/wp/wp-content/uploads/2026/12/MagnetChargingCable_Instructions.pdf"
+checked: 2026-12-28
+
+pse:
+  status: unconfirmed
+  how: "USB ケーブル。公式製品ページ・取扱説明書・プレスリリースに PSE の記載なし"
+  date: 2026-12-28
+
+cable:
+  ends: "USB Type-C(オス) - USB Type-C(オス)"
+  max_w: 240
+  power: "USB PD EPR 対応・最大240W(48V/5A)"
+  data: "USB2.0・最大480Mbps"
+  usbif: ~   # USB-IF 認証・e-Marker・映像出力は公式の製品ページ・取説・リリースに記載なし(2026-12-28)
+  length: "1m・本体サイズ 約12.8×7.3×135mm(公式の書き方)"
+  jacket: "編み込みのフラット形状。ケーブル全体にマグネットを内蔵"
+weight_g: 53
+colors: [アーモンドミルク, スモーキーブラック, ラテグレージュ]
+warranty: "購入日より2年間"
+sources:   # 製品ページの「読んだ資料」に、公式の商品ページのあとに並べる
+  - {name: "MOTTERU プレスリリース(PR TIMES・2026-12-09)", url: "https://prtimes.jp/main/html/rd/p/000000374.000078304.html"}
+seller_jp: "株式会社MOTTERU(神奈川県海老名市)"
+recall_checked: 2026-12-28
+recall: none
+
+stores: [rakuten, amazon, yahoo]   # 公式の店: 楽天 motteru/mot-mgf2cc・Yahoo! motteru/mot-mgf2cc100・Amazon B0HV45LTVP(アーモンドミルク)
+q: "MOT-MGF2CC100"
+price: "1,980円(税込・公式サイトの価格)"
+note: |
+  本体の重さは、製品ページの仕様欄では約53g、同じページの注意の画像では約52g と食い違う。
+  前の型は 2026-04-02 発売の MOT-MGFCC100(コネクタが透明・6色・2,200円・約55g)。公式は新型を「クリアコネクタ版に続き」と紹介している。240W・480Mbps・約30,000回の折り曲げ・2年保証は同じ。
+  公式の画像の注意: ケーブルを重ねておくと磁力の向きで反発する場合がある。通常のケーブル(MOT-NLCC100・約26g)より重い。
+  取扱説明書の注意: IC カードやキャッシュカードを近づけない。心臓用ペースメーカーの利用者は医師に相談。
+  発売記念のモニターセール(1,580円・数量限定)は一時的な値引きなので price には書かない。
+  リコールは消費者庁リコール情報サイトで「MOTTERU」「モッテル」を検索して0件(2026-12-28)。NITE は未確認。
+pitch:
+  lead: "ケーブル全体にマグネットを内蔵した、平たい編み込みの USB-C ケーブルです。手を離すとうず巻きの形にまとまり、使うときは必要な長さだけ引き出せます。"
+  points:
+    - "USB PD EPR 対応で最大240W(48V/5A)。スマホから高出力のノートPCまで充電できる"
+    - "うず巻きのまま、スチール製のキャビネットなどに貼り付けて置ける"
+    - "コネクタまで同じ色でそろえた3色。長さ1m・約53g、公式サイトの価格は1,980円(税込)"
