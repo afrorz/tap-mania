@@ -1,0 +1,65 @@
+id: peakdesign-dual-slim-65w
+maker: Peak Design
+model: デュアル スリム チャージャー 65W
+name: "デュアル スリム チャージャー 65W(Dual Slim Charger)"
+category: charger
+released: "2026-12"   # 2026-12-25 日本発売(銀一のプレスリリース)
+image: "https://cdn.shopify.com/s/files/1/2986/1172/files/Mobile-DualSlimCharger-Black-6.jpg?width=1200"   # 色はブラックだけ
+images:   # 製品ページの写真の列。1枚目は image
+  - {src: "https://cdn.shopify.com/s/files/1/2986/1172/files/Mobile-DualSlimCharger-Black-2.jpg?width=1200", alt: "背面。プラグをたたんだところ"}
+  - {src: "https://cdn.shopify.com/s/files/1/2986/1172/files/Mobile-DualSlimCharger-Black-3.jpg?width=1200", alt: "横から見た薄さ。プラグを起こしたところ"}
+  - {src: "https://cdn.shopify.com/s/files/1/2986/1172/files/Mobile-DualSlimCharger-Black-4.jpg?width=1200", alt: "下側の USB-C 2つにケーブルを挿したところ"}
+  - {src: "https://cdn.shopify.com/s/files/1/2986/1172/files/PDP-Features-DualSlim-charges_b1be03d2-4447-4b5f-b0f4-2e19071974f5.jpg?width=1200", alt: "ケーブル2本をつないだところ"}
+  - {src: "https://cdn.shopify.com/s/files/1/2986/1172/files/Design-Features-DualSlim-03.jpg?width=1200", alt: "ポーチのポケットに入れたところ"}
+  - {src: "https://cdn.shopify.com/s/files/1/2986/1172/files/Design-Features-DualSlim-06.jpg?width=1200", alt: "ノートPCとカメラを一緒に充電"}
+image_credit: "Peak Design 公式サイト"
+official_url: "https://www.ginichi.com/shop/g/g136200/"
+checked: 2026-12-30
+
+pse:
+  status: unconfirmed
+  mark: diamond
+  how: "日本総代理店の銀一の製品ページ・プレスリリースと、Peak Design 公式の製品ページに PSE の記載なし。公式の認証の一覧ページ(EU・英国の適合宣言書)にもこの充電器は載っていない。公式写真に本体の表示(銘板)が写ったものも無い"
+  date: 2026-12-30
+
+size: "約46 × 86 × 13mm"
+weight_g: 81
+foldable_plug: true
+usb:
+  ports:
+    - {name: "USB-C(1つめ)", type: C, max_w: 65}
+    - {name: "USB-C(2つめ)", type: C, max_w: 65}
+  total_w: 65
+  sharing:
+    - {use: "2台同時(配り方1)", out: "45W+20W"}   # 2通りを1行に書くと出力の画面が「30+30+20」になるので分ける
+    - {use: "2台同時(配り方2)", out: "30W+30W"}
+  sharing_source: "どちらになるかは接続した機器に応じて自動。銀一の製品ページ「2台同時充電時の出力 30W／30W、または45W／20W（合計最大65W）」。Peak Design 公式の仕様欄も同じ"
+  pd: true
+  pps: true
+  gan: true
+colors: [ブラック]
+warranty: "生涯保証(国内正規品。購入履歴が必要)"
+seller_jp: "銀一株式会社(日本総代理店)"
+recall_checked: 2026-12-30
+recall: none
+
+stores: [rakuten]   # 楽天は銀一の店(ginichi/0850083467067)。Yahoo! は品番・製品名とも該当なし。Amazon は開けず確かめられなかった(2026-12-30)
+q: "M-WPA-D-65-1"
+price: "13,200円(税込・銀一オンラインショップ)"
+note: |
+  品番は M-WPA-D-65-1、JAN は 0850083467067。日本での製品名は「デュアル スリム チャージャー 65W」、Peak Design 公式の英語名は Dual Slim Charger。
+  規格は USB PD(PPS・AVS 対応)。新旧の主要な充電プロトコルにも対応と公式に書かれている(個別の規格名は無い)。
+  本体は耐衝撃性のポリカーボネートに、指紋が付きにくいソフトタッチのコーティング。中は GaN とグラフェンを使った放熱設計(銀一・Peak Design 公式)。
+  ポートに C1・C2 などの名前は付いていない。2ポートに急速用・低速用の区別は無い(公式)。
+  入力の電圧・電流、電圧ごとの出力は公式ページに記載なし。Peak Design 公式は「type A/B のコンセントで使える」と書く。
+  箱に入っているのは本体だけで、ケーブルは付かない(Peak Design 公式 What's In The Box)。
+  保証は、Peak Design 公式の製品ページに Lifetime guarantee の記載。充電池を内蔵する製品は別で2年(公式の保証ページ)。銀一の保証は国内正規品が対象で、並行輸入品は対象外。
+  値段は Peak Design 公式の日本向けストアでは ¥12,000 と出る(税の扱いは書かれていない)。
+  リコールは消費者庁リコール情報サイトで「ピークデザイン」を検索して0件(2026-12-30)。NITE は未確認。
+  出典: 銀一の製品ページ・プレスリリース、https://www.peakdesign.com/en-jp/products/dual-slim-charger (いずれも 2026-12-30 取得)
+pitch:
+  lead: "カメラ用品のブランド Peak Design が作った、厚さ約13mm・81gの65W充電器です。下側に USB-C が2つ並び、プラグは背面にたためます。"
+  points:
+    - "1ポートなら最大65W。2つ同時なら45W＋20Wか30W＋30Wに、つないだ機器に合わせて自動で分ける"
+    - "約46×86×13mmの板のような形で、ポーチのポケットに入れやすい"
+    - "国内正規品は生涯保証。指紋が付きにくい、つや消しの仕上げ"
