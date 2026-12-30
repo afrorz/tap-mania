@@ -10,7 +10,7 @@ site:
   # 2026-11-14 本人「ガジェット的に電源タップやチャージャーを紹介するサイトに」。知識を教えるサイトではない
   description: USB-C の充電器・電源タップ・モバイルバッテリーの新製品を、ガジェットとして1つずつ紹介するサイト。2台目を挿したときの出力の配り方まで、取扱説明書の数字を添えています。
   base_url: https://charge.gadgetterminal.com
-  author: Star Platinum LLC
+  author: ONOX LLC
   contact_email: info@gadgetterminal.com
   x_account: ""          # X のアカウント名(未取得)。決まったら入れる。空なら出さない
   copyright_from: 2026

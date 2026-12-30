@@ -1,7 +1,7 @@
 # 充電沼の決まり(地図)
 
 USB-C の充電器・電源タップ・モバイルバッテリーの新製品を、ガジェットとして1つずつ紹介するサイト(https://charge.gadgetterminal.com)。キャッチコピーは「充電まわりを、取説まで読む。」
-Gadget Terminal・Cozy Desk の姉妹サイト。運営は Star Platinum LLC。旧名はタップマニアで、リポジトリ名(afrorz/tap-mania)・`tap.css`・キャラクターのタプ夫に旧名が残る。
+Gadget Terminal・Cozy Desk の姉妹サイト。運営は ONOX LLC。旧名はタップマニアで、リポジトリ名(afrorz/tap-mania)・`tap.css`・キャラクターのタプ夫に旧名が残る。
 
 ```
 content/p/*.md(新製品記事) + data/products/*.yaml(製品の数字) → python scripts/build.py → public/ → git push で GitHub Pages に公開
