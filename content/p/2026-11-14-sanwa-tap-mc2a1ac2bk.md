@@ -25,17 +25,26 @@ sources:
 
 本体は約 W99×D54×H53mm、217g。コンセント2口(シャッター付き)、USB-C×2、USB-A×1 で、最大5台に一度に給電できます。
 
+![上面のACコンセント2口](https://cdn.sanwa.co.jp/product/syohin_img/T/TAP-MC2A1AC2BK_FT15X.jpg)
+![側面のUSB-A×1・USB-C×2](https://cdn.sanwa.co.jp/product/syohin_img/T/TAP-MC2A1AC2BK_FT16X.jpg)
+
 ## ここが面白い
 
 プラグは厚さ 1cm の L 字で、斜めに出ています。壁のコンセントに挿したとき、隣のプラグとぶつかりにくい形です。
+
+![壁のコンセントに挿したL型の薄型プラグ](https://cdn.sanwa.co.jp/product/syohin_img/T/TAP-MC2A1AC2BK_FT12X.jpg)
 
 0.8m のコードがあるので、新幹線の足元のコンセントや、ベッドから遠いホテルのコンセントでも、タップ本体は手元に置けます。公式画像もそうした場面を例に出しています。
 
 USB の配り方は、公式画像の早見表に組み合わせごとに全部載っています。下の「数字で見る」は、その早見表と底面ラベルの数字です。
 
+![USB 出力の早見表](https://cdn.sanwa.co.jp/product/syohin_img/T/TAP-MC2A1AC2BK_MO7X.jpg)
+
 ## どんな使い方に合うか
 
 USB-C は1本なら 65W なので、ノートPC 1台を充電できます。ノートPC とスマホを USB-C 2本で挿すと 45W+20W です。
+
+![机でノートPCやスマホを充電する場面](https://cdn.sanwa.co.jp/product/syohin_img/T/TAP-MC2A1AC2BK_FT3X.jpg)
 
 3つ全部を使うと、C1 が 45W、C2 と USB-A を合わせて 15W になります。ノートPC 1台にスマホ2台の旅行なら、ノートPC は C1 に挿すのがよい配り方です。
 

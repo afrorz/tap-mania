@@ -1382,6 +1382,20 @@ def post_lcd(p: dict) -> str:
     return ""
 
 
+def inline_photos(html: str, credit: str) -> str:
+    """本文の途中の写真(2027-01-01 本人「途中途中で画像を入れたほうがいい」)。
+    本文に ![説明](URL) と1行で書くと、説明つきの写真になる。空行を入れずに2行続けると横に2枚並ぶ"""
+    def fig(m):
+        ims = re.findall(r"<img [^>]*>", m.group(1))
+        cells = []
+        for tag in ims:
+            src, alt = (re.search(k + r'="([^"]*)"', tag).group(1) for k in ("src", "alt"))
+            cells.append(f'<figure><img src="{src}" alt="{alt}" loading="lazy" referrerpolicy="no-referrer" '
+                         f'onerror="this.closest(\'figure\').remove()"><figcaption>{alt}<small>画像: {credit}</small></figcaption></figure>')
+        return f'<div class="v7-shots{" two" if len(cells) > 1 else ""}">' + "".join(cells) + "</div>"
+    return re.sub(r"<p>((?:\s*<img [^>]*>)+)\s*</p>", fig, html)
+
+
 def build_post(a: dict) -> str:
     """新製品記事(2026-11-23 本人 OK = mock/v7。「通販サイトみたいで野暮ったい」→「左右のカラムをやめたい」)
     上から1列: 見出し / 写真と小さい写真 / 計器の板(ポートの顔・何ワットになるか・確かめた量) / 要約と買うボタン /
@@ -1403,6 +1417,9 @@ def build_post(a: dict) -> str:
     # 本文: 「ここが面白い」は「特徴」に(本人 11/23)。見出しに小さな英字を添える
     html = markdown.markdown(a["body"].replace("## ここが面白い", "## 特徴"), extensions=["tables"])
     html = re.sub(r"<h2>(.*?)</h2>", lambda m: post_h2(m.group(1)), html)
+    if html.count("<img ") < 2:
+        print(f"  ⚠ {a['slug']}: 本文の途中の写真が2枚未満です(文字だけが続くと読みにくい。docs/WRITING.md)")
+    html = inline_photos(html, credit)
 
     gap_html = ""
     if g:

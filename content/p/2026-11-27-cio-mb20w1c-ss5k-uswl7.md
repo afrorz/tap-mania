@@ -22,6 +22,8 @@ sources:
 
 CIO が 2026年11月27日に Amazon と楽天の公式ストアで予約販売を始めた、5000mAh のモバイルバッテリーです。一部の家電量販店と直営店の CIO STORE では、同じ日に販売を始めています。9月に Makuake で先行販売していた物の一般販売です。
 
+![横から見た薄さ。重さは約112g](https://connectinternationalone.co.jp/wp/wp-content/uploads/2026/11/261106_SMARTCOBY-ULTRA-SLIM-SS5K_No_03-BK.jpg)
+
 数字の要点は、厚さ約6.93mm・重さ約112g です。このサイトに載っている同じ 5000mAh の物と比べると、違いがよく分かります。
 
 - バッファロー BMPBSA5000: 厚さ約9.2mm・約122g
@@ -43,6 +45,8 @@ CIO は公式の画像で、6.93mm の内訳を部品ごとに出しています
 
 厚さのほとんどは電池のセルで、外側のステンレスは 0.30mm しかありません。内部ケースの厚さは書かれていないので、この4つを足しても 6.93mm にはなりません。セルは、CIO が自社の定義で「半固体系」と呼んでいる物です。
 
+![部品ごとの厚さ](https://connectinternationalone.co.jp/wp/wp-content/uploads/2026/11/261106_SMARTCOBY-ULTRA-SLIM-SS5K_No_10-SL.jpg)
+
 ### 電池の傷み具合がアプリで分かる
 
 CIO 独自の「NovaCore C3」という仕組みが入っています。USB-C の付いたスマホ(iPhone・Android)と有線でつなぎ、CIO の公式アプリを開くと、次の4つが見られます。
@@ -51,6 +55,8 @@ CIO 独自の「NovaCore C3」という仕組みが入っています。USB-C �
 - サイクル数(容量の 100% 分を充放電して1回。抜き差しの回数ではない)
 - セルの温度
 - 出力の状況
+
+![アプリで見る電池の状態](https://connectinternationalone.co.jp/wp/wp-content/uploads/2026/11/261106_SMARTCOBY-ULTRA-SLIM-SS5K_No_09.jpg)
 
 アプリの画面には、ワイヤレス出力と低電流モードの設定もあります。アプリを入れなくてもバッテリーとしては使えます。Lightning 端子の iPhone はアプリにつなげません。
 
@@ -63,6 +69,8 @@ CIO 独自の「NovaCore C3」という仕組みが入っています。USB-C �
 ## どんな使い方に合うか
 
 スマホの背面にマグネットで付けて持ち歩く使い方に合います。ワイヤレスは最大7.5W で、Qi2 の 15W・25W には対応していません。USB-C の有線なら最大20W(USB PD、PPS は 5〜11V・1.8A)です。
+
+![スマホに付けてワイヤレス充電](https://connectinternationalone.co.jp/wp/wp-content/uploads/2026/11/261106_SMARTCOBY-ULTRA-SLIM-SS5K_No_07-SL.jpg)
 
 公式の目安では、iPhone 17 をワイヤレスで約0.75回、有線で約0.85回充電できます。満タン1回分には届かない容量なので、外で継ぎ足す用です。
 

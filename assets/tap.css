@@ -762,6 +762,15 @@ header.top .wrap { min-height: 60px; flex-wrap: nowrap; padding-top: 0; padding-
 .v7-h small { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font: 800 10.5px/1 var(--wide); font-stretch: 125%; letter-spacing: .22em; color: var(--otext); }
 .v7-h small::after { content: ""; flex: 1; height: 1px; background: var(--line2); }
 .v7-prose p, .v7-prose li { font-size: 16.5px; line-height: 2; }
+/* 本文の途中の写真(2027-01-01)。切り抜かずに全体を見せる。2枚は横に並べる(スマホも) */
+.v7-shots { margin: 24px 0 30px; }
+.v7-shots.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.v7-shots figure { width: fit-content; max-width: 100%; margin: 0 auto; }
+.v7-shots img { display: block; width: auto; max-width: 100%; height: auto; max-height: 500px; background: #fff; border: 1px solid var(--line); border-radius: 16px; }
+.v7-shots.two { align-items: start; }
+.v7-shots.two figure, .v7-shots.two img { width: 100%; max-height: none; }
+.v7-shots figcaption { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--sub); }
+.v7-shots small { display: inline-block; margin-left: 10px; font-size: 11px; opacity: .8; }
 .v7-note { font-size: 14px; color: var(--sub); }
 .v7-gaps { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .v7-gaps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--line2); font-size: 15px; line-height: 1.8; }
