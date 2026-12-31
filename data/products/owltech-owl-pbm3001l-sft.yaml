@@ -1,0 +1,72 @@
+id: owltech-owl-pbm3001l-sft
+maker: オウルテック
+model: OWL-PBM3001L-SFT
+name: "Soft Snap Battery with Pop Stand"
+category: battery
+released: "2026-10"   # 公式プレスリリース 2026-10-09「このたび、Snap Battery with Pop Standが発売となり」
+image: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft-wh_front01.jpg"   # 写真はホワイト。仕様は色で変わらない
+images:   # 製品ページの写真の列。1枚目は image。安全の仕組みの図(a09)と文字だけの画像(a10・a11)は入れない
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft-pu_front01.jpg", alt: "パープル", color: "パープル"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft-pk_front01.jpg", alt: "ピンクベージュ", color: "ピンクベージュ"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft-bl_front01.jpg", alt: "ブルーグレー", color: "ブルーグレー"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft-bk_front01.jpg", alt: "チャコール", color: "チャコール"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft-wh_front02.jpg", alt: "側面の残量ランプとストラップ"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft_a02.jpg", alt: "スタンドに指を掛けてスマホを持つ"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft_a03.jpg", alt: "スマホを横向きに立てる"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft_a05.jpg", alt: "スマホとイヤホンを同時に充電"}
+  - {src: "https://www.owltech.co.jp/image/2026/07/owl-pbm3001l-sft-wh_cable.jpg", alt: "付属の USB-C to C ケーブル(約30cm)"}
+image_credit: "オウルテック 公式サイト"
+official_url: "https://www.owltech.co.jp/product-top/cat_mobile-battery/cat_wireless-mobile-battery/pbm3001l-sft/"
+manual_url: "https://www.owltech.co.jp/image/pbm3001l_manual01.pdf"
+checked: 2027-01-01
+
+pse:
+  status: unconfirmed
+  mark: round
+  how: "製品ページは「PSE適合製品」、取扱説明書 p.22 は「PSE適合商品です」の文字だけで、マークと届出事業者名の表示は確かめられていない。楽天市場の公式店のページには「届出事業者名:株式会社ライフエッグ」と書かれている"
+  date: 2027-01-01
+
+battery:
+  mah: 3000
+  wh: 11.55
+  rated_mah: 1600   # 定格出力容量 5V/1600mAh
+  cell: "リチウムイオン電池 3.85V(仕様欄と取扱説明書の書き方。製品ページの画像では「準固体電池採用」)"
+  input_w: 8.5
+  passthrough: true
+  safety: "過充電(電圧/電流)保護、過放電(電圧/電流)保護、短絡(ショート)保護、温度保護。ワイヤレス充電は過放電保護と異物検出(公式の書き方)"
+size: "約70 × 85 × 32mm(スタンドを引き出すと厚さ約42mm)"
+weight_g: 104
+usb:
+  ports:
+    - {name: "USB Type-C", type: C, max_w: 10}           # 入出力兼用。入力と出力は同時に使えない(取説 p.17)
+    - {name: "ワイヤレス充電", type: wireless, max_w: 10}
+  total_w: 8
+  sharing:
+    - {use: "USB Type-C+ワイヤレス充電", out: "合計8W"}
+    - {use: "パススルー(本体を充電しながらワイヤレス)", out: "10W"}
+  sharing_source: "取扱説明書 p.22「合計最大出力 [Type-C+WIRELESS]8W」、p.17「2台同時充電時は合計最大8W出力」、p.19「パススルー充電時は10W出力」。製品ページの仕様も合計8W。ポートごとの配り方は公式に書かれていない"
+colors: [チャコール, ホワイト, ピンクベージュ, ブルーグレー, パープル]
+warranty: "1年"
+seller_jp: "株式会社オウルテック(神奈川県海老名市)"
+recall_checked: 2027-01-01
+recall: none
+
+stores: [rakuten]   # 2027-01-01 楽天は公式店で販売中。Yahoo! は型番・JAN・製品名で見つからない。Amazon は確かめられていない(公式店の有無が分かれば足す)
+q: "オウルテック Snap Battery with Pop Stand"
+price: "4,000円(税込・オウルテックダイレクト)"
+note: |
+  充電できる回数の書き方が公式の中で食い違う。製品ページの仕様欄と取扱説明書は約1000回、製品ページの画像は準固体電池の説明として約2000回。
+  重さは製品ページの仕様欄が約104g、製品ページの画像が約106g。大きさは仕様欄が約70×85×32mm、画像はストラップを除いて約70×70mm。
+  型番の末尾は -BK(チャコール)・-WH(ホワイト)・-PK(ピンクベージュ)・-BL(ブルーグレー)・-PU(パープル)。楽天市場の公式店は「Web限定モデル」の OEC-PBM3001L-SFT で、書かれている仕様は同じ。ほかに販路限定の型(dqc-pbm3001l-sft のページ)がある。
+  出力は USB Type-C 5V/2A、ワイヤレス 5W/7.5W/10W。入力は USB Type-C 5V/1.7A。本体の充電時間は書かれていない。
+  Qi2 は「対応機器に吸着する」という書き方で、Qi2 認証を取ったとは書かれていない。
+  使用温度は充電時 0〜45℃、放電時 -20〜60℃。付属は USB Type-C to C ケーブル(約30cm)と保証書。
+  製品ページの画像 a09 に準固体電池の安全の説明がある(安全の話なので pitch には入れていない)。
+  リコールは消費者庁リコール情報サイトで「PBM3001」を検索して該当なし(2027-01-01)。「オウルテック」では別の製品(ワイヤレスイヤホン)が1件。NITE は引いていない。
+  出典: 製品ページ・取扱説明書(上の URL)・https://www.owltech.co.jp/news/news-press/pr202610091610/ ・https://direct.owltech.co.jp/shopdetail/000000003320 ・https://item.rakuten.co.jp/owltech/oec-pbm3001l-sft/ (いずれも 2027-01-01 取得)
+pitch:
+  lead: "丸い本体の背中から、2段のスタンドが伸びるワイヤレスのモバイルバッテリーです。スマホの背面に磁石で付け、スタンドに指を掛けて持つことも、机に立てることもできます。"
+  points:
+    - "スタンドをたたむと厚さ約32mm、引き出すと約42mm。重さは約104g"
+    - "容量は3000mAh。ワイヤレスも USB Type-C も最大10W で、2台同時なら合計8W"
+    - "チャコール・ホワイト・ピンクベージュ・ブルーグレー・パープルの5色"
