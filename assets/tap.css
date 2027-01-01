@@ -974,3 +974,47 @@ a.sg:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
   .postgrid.g4::-webkit-scrollbar { display: none; }
   .postgrid.g4 .postcard { scroll-snap-align: start; }
 }
+
+/* ── 特集(2027-01-01 本人「左寄せが気になる。Gadget Terminal の特集を参考に」)。記事と同じ、真ん中の1本の柱 ── */
+.ft-lead { margin: 0; font-size: 16px; line-height: 1.9; color: var(--sub); text-wrap: pretty; }
+.ft-tiles { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 7px; margin: 6px 0 36px; }  /* 幅は本文と同じ。ここだけ広げない(2027-01-01 本人) */
+.ft-tiles a { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; color: var(--ink); text-decoration: none; padding-bottom: 14px; }
+.ft-tiles a.wide { grid-column: span 2; }
+.ft-tiles a:hover { border-color: var(--ink); }
+.ft-tp { display: block; height: 140px; background: #fff; }
+.ft-tp img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+.ft-tp.fill { overflow: hidden; } .ft-tp.fill img { object-fit: cover; padding: 0; transform: scale(var(--zoom, 1.1)); }  /* 端に白い余白のある写真でも隙間が出ないように */
+.ft .v7-head h1 { font-size: clamp(20px, 2.6vw, 25px); line-height: 1.5; }  /* 1文目がパソコンで1行に収まる大きさ(2027-01-01 本人「小さくして」) */
+.ft .v7-head h1 span { display: inline-block; }
+.ft-tiles small { padding: 8px 14px 0; font: 400 11px/1.6 var(--mono); color: var(--sub); }
+.ft-tiles b { padding: 2px 14px 0; font-size: 13.5px; line-height: 1.55; word-break: auto-phrase; }
+.ft .bubble { margin: 0 0 24px; }
+.ft-item { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--line2); scroll-margin-top: 72px; }
+.ft-no { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; font-size: 14px; font-weight: 700; color: var(--sub); }
+.ft-no b { font: 700 14px/1 var(--mono); color: var(--otext); }
+.ft-no span { font: 700 12.5px/1 var(--mono); }
+.ft-item h2 { margin: 8px 0 18px; font: 900 clamp(18px, 2.3vw, 22px)/1.45 var(--disp); }
+.ft-photo { margin: 0 0 20px; }
+.ft-ph { aspect-ratio: 3 / 2; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.ft-ph img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.ft-photo figcaption { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--sub); }
+.ft-photo figcaption small { font-size: 11px; }
+.ft-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.ft-ports { margin: 0 0 10px; }
+.ft-h2 { display: block; margin: 64px 0 16px; font: 900 20px/1.4 var(--disp); }
+.ft-h3 { margin: 22px 0 8px; font-size: 15px; }
+.ft-buy { margin-top: 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+.ft-buy .v7-buy { max-width: none; }
+.ft-buy .v7-price { order: 0; margin: 0 0 12px; font-size: 15px; }
+.ft-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; font-size: 14px; }
+@media (max-width: 640px) {
+  .ft-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .ft-tp { height: 130px; } .ft-tiles .wide .ft-tp { height: 180px; }
+  .ft-tiles b { font-size: 13px; } .ft-tiles b, .ft-tiles small { padding-left: 10px; padding-right: 10px; }
+  .ft-item { margin-top: 48px; padding-top: 32px; }
+  .ft-ph { aspect-ratio: 4 / 3; border-radius: 16px; }
+}
+/* 特集の角丸は控えめに(2027-01-01 本人「角丸の丸さを少し減らしたい」)。写真と枠は 10、小さい物は 7 */
+.ft .ft-ph, .ft .ft-tiles a, .ft .v7-shots img, .ft .ft-buy { border-radius: 10px; }
+.ft .v7-thumbs button, .ft .v7-buy .btn { border-radius: 7px; }
+.ft .bubble p { border-radius: 3px 10px 10px 10px; } .ft .bubble .face { border-radius: 10px; }

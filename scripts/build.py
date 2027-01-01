@@ -1547,10 +1547,29 @@ def load_features(products: dict[str, dict]) -> list[dict]:
     return feats
 
 
+def feature_photos(it: dict) -> list[dict]:
+    """特集で見せる写真。items の lead(ファイル名の終わり)があれば、その写真を先頭にする(特徴が写っている1枚)"""
+    ims = prod_images(it["p"])
+    if it.get("lead"):
+        hit = [x for x in ims if x["src"].split("?")[0].endswith(it["lead"])]
+        if not hit:
+            die(f"特集: {it['product']} の lead「{it['lead']}」が製品データの写真にありません")
+        ims = hit[:1] + [x for x in ims if x is not hit[0]]
+    return ims
+
+
+def feature_cover(f: dict) -> dict | None:
+    """一覧の表紙。cover: 製品の名前 が無ければ1機種目(2027-01-01 2本の表紙が同じ写真だったため)"""
+    it = next((x for x in f["items"] if x["product"] == f["cover"]), None) if f.get("cover") else f["items"][0]
+    if not it:
+        die(f"特集「{f['title']}」: cover の {f['cover']} が items にありません")
+    return (feature_photos(it) or [None])[0]
+
+
 def feature_card(f: dict) -> str:
-    p = f["items"][0]["p"]
-    pic = (f'<figure class="pc-img"><img src="{e(p["image"])}" alt="{e(p["name"])}" loading="lazy" referrerpolicy="no-referrer"></figure>'
-           if p.get("image") else '<figure class="pc-img noimg"></figure>')
+    c = feature_cover(f)
+    pic = (f'<figure class="pc-img"><img src="{e(c["src"])}" alt="{e(c["alt"])}" loading="lazy" referrerpolicy="no-referrer"></figure>'
+           if c else '<figure class="pc-img noimg"></figure>')
     return (f'<a class="postcard feat" href="{f["url"]}">{pic}<div class="pc-body">'
             f'<p class="pc-meta"><span>特集</span><time>{e(f.get("updated") or f["date"])}</time></p>'
             f'<b>{e(f["title"])}</b><span class="small">{e(f["summary"])}</span>'
@@ -1558,25 +1577,51 @@ def feature_card(f: dict) -> str:
 
 
 def feature_item(i: int, it: dict) -> str:
+    """1機種ぶん(2027-01-01 本人「Gadget Terminalの特集ページを参考に」): 番号とメーカー・見出し・大きな写真と小さい写真・説明・値段と買うボタン"""
     p = it["p"]
     post = next((a for a in POSTS if a["product"] == p["id"]), None)
-    links = f'<a href="{p["url"]}">仕様をすべて見る</a>' + (f' ・ <a href="{post["url"]}">紹介記事</a>' if post else "")
-    share = f'<h4>同時に挿したときの配り方</h4>{sharing_html(p)}' if (p.get("usb") or {}).get("sharing") else ""
-    price = f'<p class="small">値段: {e(p["price"])}</p>' if p.get("price") else ""
-    return f"""<article class="fitem" id="{p['id']}">
-<div class="fitem-head">{img(p, "fimg")}<div>
-<p class="pc-meta"><span>{i:02d}</span><span>{e(CAT[p['category']]['name'])}</span></p>
-<h3><span class="maker">{e(p['maker'])}</span> {e(p['model'])}</h3>
-<p class="hook">{e(it['hook'])}</p>
-<div class="post-head"><span class="tags">{key_chips(p)}</span>{pse_badge(p)}</div>
-<p class="meta-line">{usb_summary(p)}</p>
-</div></div>
-<div class="prose">{markdown.markdown(it['note'])}</div>
+    links = (f'<a href="{post["url"]}">紹介記事を読む</a>' if post else "") + f'<a href="{p["url"]}">仕様をすべて見る</a>'
+    share = f'<h3 class="ft-h3">同時に挿したときの配り方</h3>{sharing_html(p)}' if (p.get("usb") or {}).get("sharing") else ""
+    price = f'<p class="v7-price">{e(p["price"])}<small>掲載時点</small></p>' if p.get("price") else ""
+    credit = e(p.get("image_credit") or p["maker"] + " 公式サイト")
+    ims = feature_photos(it)
+    photo = ""
+    if ims:
+        thumbs = ('<div class="a3-thumbs v7-thumbs">' + "".join(
+            f'<button type="button"{" aria-current=\"true\"" if n == 0 else ""} aria-label="{e(x["alt"])}の写真を大きく">'
+            f'<img src="{e(x["src"])}" alt="{e(x["alt"])}" loading="lazy" referrerpolicy="no-referrer"></button>'
+            for n, x in enumerate(ims)) + "</div>") if len(ims) > 1 else ""
+        photo = (f'<figure class="ft-photo"><div class="ft-ph"><img src="{e(ims[0]["src"])}" alt="{e(ims[0]["alt"])}" loading="lazy" referrerpolicy="no-referrer"></div>'
+                 f'<figcaption><span class="ft-alt">{e(ims[0]["alt"])}</span><small>画像: {credit}</small></figcaption>{thumbs}</figure>')
+    ports = usb_summary(p)
+    ports = f'<div class="ft-ports">{ports}</div>' if "port" in ports else ""   # 「記載なし」だけの行は出さない
+    chips = key_chips(p) + pse_badge(p)
+    chips = f'<div class="ft-chips"><span class="tags">{key_chips(p)}</span>{pse_badge(p)}</div>' if chips else ""
+    return f"""<section class="ft-item" id="{p['id']}">
+<p class="ft-no"><b>{i:02d}</b>{e(p['maker'])}<span>{e(p['model'])}</span></p>
+<h2>{e(it['hook'])}</h2>
+{photo}
+{chips}{ports}
+<div class="v7-prose">{inline_photos(markdown.markdown(it['note']), credit)}</div>
 {share}
-{price}
-{store_buttons(p, 'feature')}
-<p class="small">{links}</p>
-</article>"""
+<div class="ft-buy"><div class="v7-buy">{price}{store_buttons(p, 'feature').replace(AD_NOTE, '')}</div><p class="ft-links">{links}</p></div>
+</section>"""
+
+
+def feature_tiles(f: dict) -> str:
+    """頭に全機種の写真を並べる。押すとその機種へ飛ぶ。奇数のときは1つ目を2ます分にして、端に穴を作らない"""
+    n = len(f["items"])
+    cells = n + n % 2
+    cols = {6: 3, 8: 4, 10: 5}.get(cells, 4)
+    tiles = ""
+    for i, it in enumerate(f["items"]):
+        p, im = it["p"], (feature_photos(it) or [None])[0]
+        fill = it.get("fill")   # true か、余白の太い写真だけ拡大の倍率(1.28 など)
+        zoom = f' style="--zoom:{fill}"' if fill and fill is not True else ""
+        pic = f'<img src="{e(im["src"])}" alt=""{zoom} referrerpolicy="no-referrer">' if im else ""
+        tiles += (f'<a href="#{p["id"]}"{" class=\"wide\"" if n % 2 and i == 0 else ""}><span class="ft-tp{" fill" if fill else ""}">{pic}</span>'
+                  f'<small>{i + 1:02d} {e(p["maker"])}</small><b>{e(it.get("short") or it["hook"])}</b></a>')
+    return f'<nav class="ft-tiles" style="--cols:{cols}" aria-label="この特集の機種">{tiles}</nav>'
 
 
 def feature_thumb(it: dict) -> str:
@@ -1613,33 +1658,42 @@ def feature_table(f: dict) -> str:
         + "".join(td(it[key].get(k), n) for _, k, n in cols)
         + f'<td class="num">{num(it["p"].get("weight_g"), "g")}</td></tr>' for it in f["items"])
     head = "".join(f"<th>{h}</th>" for h, _, _ in cols)
-    return (f'<h2>ひと目で比べる</h2><div class="tscroll"><table class="ctable ftable"><thead><tr><th>機種</th><th>種類</th>{head}'
+    return (f'<h2 class="ft-h2">ひと目で比べる</h2><div class="tscroll"><table class="ctable ftable"><thead><tr><th>機種</th><th>種類</th>{head}'
             f'<th>重さ</th></tr></thead><tbody>{trs}</tbody></table></div>')
 
 
 def build_feature(f: dict) -> str:
+    """特集(2027-01-01 本人「左寄せになってるのも気になる。Gadget Terminalの特集ページを参考に」)。真ん中に1本の柱(760)。
+    見出し / 全機種の写真 / 短い前置き / 1機種ずつ大きな写真で / 比べ表 / 選び方と出典。
+    本文に <!--more--> と書くと、その下(選んだ条件など)は最後に回る"""
     items = "".join(feature_item(i + 1, it) for i, it in enumerate(f["items"]))
-    toc = "".join(f'<li><a href="#{it["p"]["id"]}">{e(it["p"]["maker"])} {e(it["p"]["model"])}</a> ── {e(it["hook"])}</li>'
-                  for it in f["items"])
     intro = bubble(f.get("face", "futsu"), f["intro"]) if f.get("intro") else ""
+    h1 = "".join(f"<span>{e(x)}</span>" for x in re.split(r"(?<=。)", f["title"]) if x)   # 文の切れ目で改行する
+    head, _, tail = f["body"].partition("<!--more-->")
+    md = lambda t: f'<div class="v7-prose">{markdown.markdown(t, extensions=["tables"])}</div>' if t.strip() else ""
     srcs = f.get("sources") or []
-    src_html = ("<h2>出典</h2><ol class=\"src\">" + "".join(
-        f'<li><a href="{e(s["url"])}">{e(s["name"])}</a>(取得 {e(s.get("date", ""))})</li>' for s in srcs) + "</ol>") if srcs else ""
-    upd = f' ・ 更新 {e(f["updated"])}' if f.get("updated") and str(f["updated"]) != str(f["date"]) else ""
-    body = f"""<main class="article post feature"><div class="wrap">
-<p class="crumb"><a href="/">トップ</a> › <a href="/f/">特集</a></p>
-<p class="pc-meta"><span>特集</span><time>{e(f['date'])}</time>{upd}</p>
-<h1>{e(f['title'])}</h1>
-<p class="lead">{e(f['summary'])}</p>
+    src_html = ('<h2 class="ft-h2">読んだ資料</h2><ol class="v7-srcs">' + "".join(
+        f'<li><a href="{e(s["url"])}">{e(s["name"])}</a><span>{e(str(s.get("date", "")))}</span></li>' for s in srcs) + "</ol>") if srcs else ""
+    upd = f'<span>更新 {e(f["updated"])}</span>' if f.get("updated") and str(f["updated"]) != str(f["date"]) else ""
+    ad = '<span class="adnote v7-ad">広告を含みます</span>' if HAS_AFF and any(has_buy(it["p"]) for it in f["items"]) else ""
+    body = f"""<main class="v7 ft"><div class="wrap v7-wrap">
+<p class="v7-crumb"><a href="/">トップ</a> / <a href="/f/">特集</a></p>
+<header class="v7-head">
+  <div class="v7-meta"><span class="v7-cat">特集</span><span>掲載 {e(f['date'])}</span>{upd}{ad}</div>
+  <h1>{h1}</h1>
+  <p class="ft-lead">{e(f['summary'])}</p>
+</header>
+{feature_tiles(f)}
 {intro}
-<div class="prose">{markdown.markdown(f['body'], extensions=['tables'])}</div>
-<ol class="ftoc">{toc}</ol>
-{feature_table(f)}
-<h2>{len(f['items'])}機種</h2>
+{md(head)}
 {items}
-<p class="small">数字はメーカー公式ページと取扱説明書のものです(各機種の仕様のページに出典があります)。値段は掲載時点の公式の価格です。</p>
+{feature_table(f)}
+<h2 class="ft-h2">この特集の選び方</h2>
+{md(tail)}
+<p class="v7-note">数字はメーカー公式ページと取扱説明書のものです(各機種の仕様のページに出典があります)。値段は掲載時点の公式の価格です。</p>
 {src_html}
-</div></main>"""
+</div></main>
+<script src="/assets/feature.js" defer></script>"""
     imgs = [it["p"]["image"] for it in f["items"] if it["p"].get("image")]
     ld = [{"@context": "https://schema.org", "@type": "Article", "headline": f["title"], "datePublished": str(f["date"]),
            "dateModified": str(f.get("updated") or f["date"]), "image": imgs[:4],
@@ -1648,7 +1702,7 @@ def build_feature(f: dict) -> str:
            "description": f["summary"], "mainEntityOfPage": SITE["base_url"] + f["url"],
            "mentions": [ld_prod_ref(it["p"]) for it in f["items"]]}]
     return page(title=f["title"], desc=f["summary"], path=f["url"], body=body, current="features",
-                image=imgs[0] if imgs else "", pr=any(has_buy(it["p"]) for it in f["items"]), ld=ld)
+                image=(feature_cover(f) or {}).get("src") or "", ld=ld)
 
 
 def build_feature_index() -> str:
@@ -1656,7 +1710,7 @@ def build_feature_index() -> str:
 <p class="crumb"><a href="/">トップ</a> › 特集</p>
 <h1>特集</h1>
 <p>テーマを1つ決めて、日本で買える充電器・タップ・モバイルバッテリーを並べています。数字はメーカー公式ページと取扱説明書で確かめたものです。</p>
-<div class="postgrid">{''.join(feature_card(f) for f in FEATURES)}</div>
+<div class="postgrid g3">{''.join(feature_card(f) for f in FEATURES)}</div>
 </div></main>"""
     return page(title="特集", desc="充電器・電源タップ・モバイルバッテリーの特集", path="/f/", body=body, current="features")
 
